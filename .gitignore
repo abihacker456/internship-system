@@ -24,3 +24,5 @@ Homestead.yaml
 Thumbs.db
 /phpunit.phar
 /cookies.txt
+/docker
+fly.toml
