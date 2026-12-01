@@ -1,0 +1,160 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="animate-fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold mb-1">Weekly Logbook</h1>
+            <p class="text-muted mb-0">Track your internship progress</p>
+        </div>
+        <a href="{{ route('student.dashboard') }}" class="btn btn-ghost">
+            <i class="bi bi-arrow-left me-1"></i>Dashboard
+        </a>
+    </div>
+
+    @if(!$placement)
+        <div class="card animate-fade-in">
+            <div class="card-body py-5">
+                <div class="empty-state">
+                    <i class="bi bi-journal-x"></i>
+                    <h5>No Active Placement</h5>
+                    <p>You need an active internship placement to access the logbook.</p>
+                    <a href="{{ route('student.internships') }}" class="btn btn-primary">Browse Internships</a>
+                </div>
+            </div>
+        </div>
+    @else
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card animate-fade-in stagger-1 h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-briefcase me-2"></i>Placement Info</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="avatar avatar-lg" style="background: var(--success-bg); color: var(--success);"><i class="bi bi-check-circle"></i></div>
+                            <div>
+                                <h5 class="mb-1">{{ $placement->internship->title }}</h5>
+                                <p class="text-muted small mb-0">{{ $placement->internship->company->company_name }}</p>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <small class="text-muted d-block">Status</small>
+                                <strong><span class="badge badge-success">Active</span></strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Start Date</small>
+                                <strong>{{ $placement->start_date->format('M d, Y') }}</strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Supervisor</small>
+                                <strong>{{ $placement->supervisor->name ?? 'Not assigned' }}</strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Entries</small>
+                                <strong>{{ $entries->count() }}</strong>
+                            </div>
+                        </div>
+
+                        @if($entries->isNotEmpty())
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: {{ min(($entries->count() / 12) * 100, 100) }}%"></div>
+                            </div>
+                            <small class="text-muted d-block mt-2 text-center">Progress: {{ $entries->count() }}/12 weeks</small>
+                        @endif
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card animate-fade-in stagger-2">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-journal-text me-2"></i>Logbook Entries</h5>
+                        @if($placement->status === 'active')
+                            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addEntryModal">
+                                <i class="bi bi-plus me-1"></i>Add Entry
+                            </button>
+                        @endif
+                    </div>
+                    <div class="card-body p-0">
+                        @if($entries->isEmpty())
+                            <div class="empty-state py-5">
+                                <i class="bi bi-journal"></i>
+                                <h5>No Entries Yet</h5>
+                                <p>Start documenting your weekly activities and learning.</p>
+                                @if($placement->status === 'active')
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEntryModal">Add First Entry</button>
+                                @endif
+                            </div>
+                        @else
+                            <div class="list-group list-group-flush">
+                                @foreach($entries as $entry)
+                                    <div class="list-group-item animate-fade-in" style="animation-delay: {{ ($loop->index * 0.05) }}s;">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <h6 class="mb-1 fw-semibold">Week {{ $entry->week_no }}</h6>
+                                                <small class="text-muted">{{ $entry->created_at->format('M d, Y') }}</small>
+                                            </div>
+                                            @if($entry->supervisor_comment)
+                                                <span class="badge badge-info">Reviewed</span>
+                                            @endif
+                                        </div>
+                                        <div class="mb-3">
+                                            <small class="text-muted d-block mb-1">Activities</small>
+                                            <p class="mb-0" style="white-space: pre-line;">{{ $entry->activities }}</p>
+                                        </div>
+                                        @if($entry->supervisor_comment)
+                                            <div class="p-3 bg-light rounded">
+                                                <small class="text-muted d-block mb-1"><i class="bi bi-person-check me-1"></i>Supervisor Comment</small>
+                                                <p class="mb-0" style="white-space: pre-line;">{{ $entry->supervisor_comment }}</p>
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+</div>
+
+<!-- Add Entry Modal -->
+@if($placement && $placement->status === 'active')
+<div class="modal fade" id="addEntryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form method="POST" action="{{ route('student.logbook.store') }}">
+                @csrf
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-plus-circle me-2"></i>Add Logbook Entry</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="placement_id" value="{{ $placement->id }}">
+
+                    <div class="mb-3">
+                        <label for="week_no" class="form-label">Week Number <span class="text-danger">*</span></label>
+                        <input type="number" id="week_no" name="week_no" class="form-control" min="1" max="52" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="activities" class="form-label">Activities & Learning <span class="text-danger">*</span></label>
+                        <textarea id="activities" name="activities" class="form-control" rows="5" required placeholder="Describe what you worked on, learned, challenges faced, and accomplishments this week..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-1"></i>Save Entry
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endif
+@endsection

@@ -1,0 +1,84 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="animate-fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold mb-1">All Assigned Students</h1>
+        <a href="{{ route('supervisor.dashboard') }}" class="btn btn-ghost">
+            <i class="bi bi-arrow-left me-1"></i>Dashboard
+        </a>
+    </div>
+
+    @if($students->isEmpty())
+        <div class="card animate-fade-in">
+            <div class="card-body py-5">
+                <div class="empty-state">
+                    <i class="bi bi-people"></i>
+                    <h5>No Assigned Students</h5>
+                    <p class="small mb-0">You don't have any students assigned yet.</p>
+                </div>
+            </div>
+        </div>
+    @else
+        <div class="card animate-fade-in">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Student No</th>
+                                <th>Department</th>
+                                <th>Internship</th>
+                                <th>Company</th>
+                                <th>Start Date</th>
+                                <th>Logbook Entries</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($students as $student)
+                                <tr>
+                                    <td>
+                                        <div class="fw-medium">{{ $student->user->name }}</div>
+                                        <small class="text-muted">{{ $student->user->email }}</small>
+                                    </td>
+                                    <td>{{ $student->student_no }}</td>
+                                    <td>{{ $student->department }}</td>
+                                    <td>{{ $student->placement->internship->title ?? 'N/A' }}</td>
+                                    <td>{{ $student->placement->internship->company->company_name ?? 'N/A' }}</td>
+                                    <td>{{ $student->placement->start_date?->format('M d, Y') ?? 'N/A' }}</td>
+                                    <td>
+                                        <span class="badge badge-primary">{{ $student->placement->logbookEntries->count() }}</span>
+                                    </td>
+                                    <td>
+                                        @php
+                                            $statusClass = match($student->placement->status) {
+                                                'active' => 'success',
+                                                'completed' => 'info',
+                                                'terminated' => 'danger',
+                                                default => 'secondary',
+                                            };
+                                        @endphp
+                                        <span class="badge badge-{{ $statusClass }}">{{ ucfirst($student->placement->status) }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-column gap-1">
+                                            <a href="{{ route('supervisor.logbook', $student->placement) }}" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-journal-text me-1"></i>Review Logbook
+                                            </a>
+                                            <a href="{{ route('supervisor.placements.evaluate', $student->placement) }}" class="btn btn-sm btn-outline-success">
+                                                <i class="bi bi-clipboard-check me-1"></i>Evaluate
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    @endif
+@endsection
