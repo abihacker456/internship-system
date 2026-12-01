@@ -104,6 +104,11 @@
                                 @endif
                             </a>
                         </li>
+                        <li>
+                            <a class="{{ request()->routeIs('announcements') ? 'active' : '' }}" href="{{ route('announcements') }}">
+                                <i class="bi bi-megaphone"></i><span>Announcements</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </aside>

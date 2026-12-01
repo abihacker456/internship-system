@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanyInternshipController;
@@ -33,6 +34,9 @@ Route::middleware(['auth', 'nocache'])->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications');
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.read-all');
     Route::post('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
+
+    // Shared announcements (read-only)
+    Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements');
 
     // Student routes
     Route::middleware('role:student')->prefix('student')->name('student.')->group(function () {

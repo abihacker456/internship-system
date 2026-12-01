@@ -266,8 +266,9 @@ class StudentController extends Controller
         }
 
         $entries = $placement->logbookEntries()->orderBy('week_no')->get();
+        $evaluations = $placement->evaluations()->with('evaluator')->latest()->get();
 
-        return view('student.logbook', compact('placement', 'entries'));
+        return view('student.logbook', compact('placement', 'entries', 'evaluations'));
     }
 
     protected function isProfileComplete(Student $student): bool

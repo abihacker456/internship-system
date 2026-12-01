@@ -119,6 +119,46 @@
                 </div>
             </div>
         </div>
+
+        <!-- Performance Evaluations -->
+        <div class="card mt-4 animate-fade-in stagger-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-clipboard-check me-2"></i>Performance Evaluations</h5>
+                @if($evaluations->isNotEmpty())
+                    <span class="badge badge-primary">
+                        Average: {{ number_format($evaluations->avg('score'), 1) }}/100
+                    </span>
+                @endif
+            </div>
+            <div class="card-body">
+                @if($evaluations->isEmpty())
+                    <div class="empty-state py-4">
+                        <i class="bi bi-clipboard"></i>
+                        <h6>No Evaluations Yet</h6>
+                        <p class="small mb-0">Your supervisor or company will submit an evaluation during your placement.</p>
+                    </div>
+                @else
+                    <div class="row g-3">
+                        @foreach($evaluations as $evaluation)
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div>
+                                            <span class="badge badge-info">{{ ucfirst($evaluation->evaluator_role) }}</span>
+                                            <div class="small text-muted mt-1">{{ $evaluation->evaluator->name ?? 'Evaluator' }}</div>
+                                        </div>
+                                        <span class="fs-4 fw-bold text-primary">{{ $evaluation->score }}<small class="text-muted fs-6">/100</small></span>
+                                    </div>
+                                    @if($evaluation->comments)
+                                        <p class="mb-0 small" style="white-space: pre-line;">{{ $evaluation->comments }}</p>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </div>
     @endif
 </div>
 

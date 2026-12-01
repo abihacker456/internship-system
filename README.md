@@ -33,7 +33,9 @@ This project was built for a third-year Internet Programming course and is also 
 - See a personalised match score and recommended internships.
 - Apply to internships, withdraw pending applications, and track application status.
 - View active placement details.
-- Submit weekly logbook entries.
+- Submit weekly logbook entries and view supervisor comments.
+- View performance evaluations submitted by supervisors and companies.
+- Read announcements from the administrator.
 - Receive and manage notifications.
 
 ### Company
@@ -298,7 +300,7 @@ The system enforces the following rules on the server, not just in the interface
 
 ## Testing
 
-The project includes **46 feature and unit tests** covering authentication, role isolation, applications, matching, placements, evaluations, and notifications.
+The project includes **50 feature and unit tests** covering authentication, role isolation, applications, matching, placements, evaluations, announcements, and notifications.
 
 Run the test suite:
 
@@ -325,6 +327,7 @@ Test coverage includes:
 - Company shortlist/accept/reject and slot limits.
 - One active placement per student.
 - Supervisor and company evaluation authorization.
+- Announcement visibility and admin-only posting.
 - Notification ownership and read operations.
 
 ---
@@ -336,6 +339,7 @@ app/
 ├── Http/
 │   ├── Controllers/
 │   │   ├── AdminController.php
+│   │   ├── AnnouncementController.php
 │   │   ├── AuthController.php
 │   │   ├── CompanyController.php
 │   │   ├── CompanyInternshipController.php
@@ -371,6 +375,7 @@ database/
 resources/views/
 ├── admin/               # dashboard, companies, users, skills, placements,
 │                        # evaluations, announcements, reports, exports
+├── announcements/       # read-only announcement board for all users
 ├── auth/                # login and registration
 ├── company/             # dashboard, profile, internships, applicants
 ├── evaluations/         # shared evaluation form
