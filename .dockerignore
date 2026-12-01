@@ -40,5 +40,4 @@ tests
 *.md
 !.dockerignore
 Dockerfile
-docker/
 fly.toml
