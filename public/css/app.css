@@ -7,6 +7,10 @@
     --primary-bg: #f0fdfa;
     --bs-primary: #0d9488;
     --bs-primary-rgb: 13, 148, 136;
+    --bs-link-color: #0d9488;
+    --bs-link-color-rgb: 13, 148, 136;
+    --bs-link-hover-color: #0f766e;
+    --bs-link-hover-color-rgb: 15, 118, 110;
     --secondary: #64748b;
     --success: #059669;
     --warning: #d97706;
@@ -37,6 +41,18 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+/* Keep inline content links on the brand palette instead of Bootstrap blue. */
+main a:not(.btn):not(.nav-link):not(.navbar-brand):not(.dropdown-item) {
+    color: var(--primary);
+    text-decoration-color: rgba(13, 148, 136, 0.4);
+    text-underline-offset: 2px;
+}
+
+main a:not(.btn):not(.nav-link):not(.navbar-brand):not(.dropdown-item):hover {
+    color: var(--primary-dark);
+    text-decoration-color: var(--primary-dark);
 }
 
 /* ===== NAVBAR ===== */

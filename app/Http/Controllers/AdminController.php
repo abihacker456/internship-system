@@ -228,10 +228,7 @@ class AdminController extends Controller
 
         // Check internship slots
         $internship = Internship::find($request->internship_id);
-        $acceptedCount = Application::where('internship_id', $internship->id)
-            ->where('status', 'accepted')
-            ->count();
-        if ($acceptedCount >= $internship->slots) {
+        if ($internship->availableSlots() <= 0) {
             return back()->with('error', 'Internship slots are full.');
         }
 
@@ -414,10 +411,7 @@ class AdminController extends Controller
 
             foreach ($openInternships as $internship) {
                 // Check if internship has available slots
-                $acceptedCount = Application::where('internship_id', $internship->id)
-                    ->where('status', 'accepted')
-                    ->count();
-                if ($acceptedCount >= $internship->slots) {
+                if ($internship->availableSlots() <= 0) {
                     continue;
                 }
 

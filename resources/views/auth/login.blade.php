@@ -42,7 +42,7 @@
                             <input type="checkbox" class="form-check-input" id="remember" name="remember">
                             <label class="form-check-label" for="remember">Remember me</label>
                         </div>
-                        <a href="#" class="text-decoration-none small">Forgot password?</a>
+                        <span class="text-muted small" title="Ask your internship coordinator">Forgot password? Contact admin</span>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100 btn-lg">
@@ -59,7 +59,7 @@
         <div class="text-center mt-4 text-muted small">
             <p class="mb-1"><strong>Demo Credentials:</strong></p>
             <p class="mb-0">
-                <code class="bg-light px-2 py-1 rounded">student@test.com</code> / <code class="bg-light px-2 py-1 rounded">password</code>
+                <code class="bg-light px-2 py-1 rounded">student1@test.com</code> / <code class="bg-light px-2 py-1 rounded">password</code>
             </p>
         </div>
     </div>

@@ -260,4 +260,35 @@ class ApplicationTest extends TestCase
 
         $this->assertCount(2, $student->fresh()->skills);
     }
+
+    public function test_student_without_a_profile_can_create_one(): void
+    {
+        $user = User::create([
+            'name' => 'Fresh Student',
+            'email' => 'fresh@example.com',
+            'password' => 'password',
+            'role' => 'student',
+            'status' => 'active',
+        ]);
+
+        $skill = Skill::create(['name' => 'PHP']);
+
+        $this->actingAs($user)
+            ->put(route('student.profile.update'), [
+                'student_no' => 'STU7777',
+                'department' => 'Information Systems',
+                'gpa' => 3.2,
+                'preferred_location' => 'Test City',
+                'available_from' => now()->toDateString(),
+                'skills' => [$skill->id],
+            ])
+            ->assertRedirect(route('student.profile'));
+
+        $this->assertDatabaseHas('students', [
+            'user_id' => $user->id,
+            'student_no' => 'STU7777',
+            'department' => 'Information Systems',
+        ]);
+        $this->assertNotNull($user->fresh()->student);
+    }
 }

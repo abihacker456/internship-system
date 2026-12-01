@@ -29,7 +29,7 @@
                 </div>
                 <div class="mb-3">
                     <label for="body" class="form-label">Content <span class="text-danger">*</span></label>
-                    <textarea id="body" name="body" class="form-control" rows="5" required placeholder="Write your announcement... Supports basic HTML."></textarea>
+                    <textarea id="body" name="body" class="form-control" rows="5" required placeholder="Write your announcement..."></textarea>
                     @error('body')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror

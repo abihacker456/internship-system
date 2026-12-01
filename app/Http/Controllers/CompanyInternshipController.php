@@ -15,7 +15,13 @@ class CompanyInternshipController extends Controller
 {
     public function index()
     {
-        $internships = Auth::user()->company->internships()
+        $company = Auth::user()->company;
+
+        if (!$company) {
+            return redirect()->route('company.profile')->with('error', 'Please complete your company profile first.');
+        }
+
+        $internships = $company->internships()
             ->withCount('applications')
             ->latest()
             ->paginate(10);
@@ -25,12 +31,22 @@ class CompanyInternshipController extends Controller
 
     public function create()
     {
+        if (!Auth::user()->company) {
+            return redirect()->route('company.profile')->with('error', 'Please complete your company profile first.');
+        }
+
         $skills = Skill::orderBy('name')->get();
         return view('company.internships.create', compact('skills'));
     }
 
     public function store(Request $request)
     {
+        $company = Auth::user()->company;
+
+        if (!$company) {
+            return redirect()->route('company.profile')->with('error', 'Please complete your company profile first.');
+        }
+
         $request->validate([
             'title' => 'required|string|max:150',
             'description' => 'required|string',
@@ -43,7 +59,7 @@ class CompanyInternshipController extends Controller
             'skills.*' => 'exists:skills,id',
         ]);
 
-        $internship = Auth::user()->company->internships()->create($request->only([
+        $internship = $company->internships()->create($request->only([
             'title', 'description', 'department', 'location', 'slots', 'start_date', 'deadline'
         ]));
 
@@ -113,8 +129,8 @@ class CompanyInternshipController extends Controller
             ->orderByDesc('created_at')
             ->get();
 
-        $acceptedCount = $applications->where('status', 'accepted')->count();
-        $remainingSlots = max($internship->slots - $acceptedCount, 0);
+        $acceptedCount = $internship->activePlacementsCount();
+        $remainingSlots = $internship->availableSlots();
 
         return view('company.applicants', compact('internship', 'applications', 'acceptedCount', 'remainingSlots'));
     }
@@ -146,10 +162,7 @@ class CompanyInternshipController extends Controller
                 return back()->with('error', 'This student already has an active placement.');
             }
 
-            $acceptedCount = $internship->applications()
-                ->where('status', 'accepted')
-                ->where('id', '!=', $application->id)
-                ->count();
+            $acceptedCount = $internship->activePlacementsCount();
 
             if ($acceptedCount >= $internship->slots) {
                 return back()->with('error', 'All slots for this internship are already filled.');

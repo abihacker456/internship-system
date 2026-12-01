@@ -47,6 +47,27 @@ class Internship extends Model
         return $this->hasOne(Placement::class);
     }
 
+    public function placements()
+    {
+        return $this->hasMany(Placement::class);
+    }
+
+    /**
+     * Number of active placements currently filling this internship.
+     */
+    public function activePlacementsCount(): int
+    {
+        return $this->placements()->where('status', 'active')->count();
+    }
+
+    /**
+     * Remaining internship slots after accounting for active placements.
+     */
+    public function availableSlots(): int
+    {
+        return max($this->slots - $this->activePlacementsCount(), 0);
+    }
+
     public function isOpen(): bool
     {
         return $this->status === 'open' && $this->deadline >= now()->toDateString();
