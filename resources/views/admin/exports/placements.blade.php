@@ -14,10 +14,10 @@
             text-align: center;
             margin-bottom: 30px;
             padding-bottom: 20px;
-            border-bottom: 2px solid #2563eb;
+            border-bottom: 2px solid #0d9488;
         }
         .header h1 {
-            color: #2563eb;
+            color: #0d9488;
             margin: 0 0 5px 0;
             font-size: 24px;
         }
@@ -40,7 +40,7 @@
         .summary-value {
             font-size: 24px;
             font-weight: bold;
-            color: #2563eb;
+            color: #0d9488;
         }
         .summary-label {
             font-size: 10px;
@@ -59,7 +59,7 @@
             text-align: left;
         }
         th {
-            background: #2563eb;
+            background: #0d9488;
             color: white;
             font-weight: 600;
             font-size: 10px;

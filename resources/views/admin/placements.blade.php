@@ -22,7 +22,7 @@
                     <i class="bi bi-file-earmark-pdf me-1"></i>PDF
                 </a>
                 <a href="{{ route('admin.placements.export.excel') }}" class="btn btn-success">
-                    <i class="bi bi-file-earmark-spreadsheet me-1"></i>Excel
+                    <i class="bi bi-file-earmark-spreadsheet me-1"></i>CSV
                 </a>
             </div>
         </div>
