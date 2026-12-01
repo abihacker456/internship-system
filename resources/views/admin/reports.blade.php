@@ -167,39 +167,68 @@
         </div>
     </div>
 
-    <!-- Export Log / Recent Reports -->
+    <!-- Recent Placements -->
     <div class="card animate-fade-in stagger-4">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Recent Export Activity</h5>
+            <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Latest Placements</h5>
+            <div class="d-flex gap-2">
+                <a href="{{ route('admin.placements.export.pdf') }}" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-file-earmark-pdf me-1"></i>PDF
+                </a>
+                <a href="{{ route('admin.placements.export.excel') }}" class="btn btn-sm btn-outline-success">
+                    <i class="bi bi-file-earmark-spreadsheet me-1"></i>CSV
+                </a>
+            </div>
         </div>
-        <div class="card-body">
-            <div class="alert alert-info">
-                <i class="bi bi-info-circle me-2"></i>
-                Export logs would appear here. In a production system, you would track export history in a database table.
-            </div>
-            <div class="row g-3">
-                <div class="col-md-4">
-                    <div class="p-3 bg-light rounded text-center">
-                        <i class="bi bi-file-earmark-pdf display-6 text-danger"></i>
-                        <h6 class="mt-2 mb-1">PDF Report</h6>
-                        <small class="text-muted">Last: Never</small>
-                    </div>
+        <div class="card-body p-0">
+            @php
+                $recentPlacements = \App\Models\Placement::with(['student.user', 'internship.company', 'supervisor'])
+                    ->latest()
+                    ->take(8)
+                    ->get();
+            @endphp
+
+            @if($recentPlacements->isEmpty())
+                <div class="empty-state py-5">
+                    <i class="bi bi-briefcase"></i>
+                    <h5>No Placements Yet</h5>
+                    <p class="small mb-0">Create a placement or run auto-placement to see it here.</p>
                 </div>
-                <div class="col-md-4">
-                    <div class="p-3 bg-light rounded text-center">
-                        <i class="bi bi-file-earmark-spreadsheet display-6 text-success"></i>
-                        <h6 class="mt-2 mb-1">CSV Report</h6>
-                        <small class="text-muted">Last: Never</small>
-                    </div>
+            @else
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Internship</th>
+                                <th>Company</th>
+                                <th>Supervisor</th>
+                                <th>Start Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($recentPlacements as $placement)
+                                <tr>
+                                    <td>
+                                        <div class="fw-medium">{{ $placement->student->user->name ?? 'N/A' }}</div>
+                                        <small class="text-muted">{{ $placement->student->student_no ?? '' }}</small>
+                                    </td>
+                                    <td>{{ $placement->internship->title ?? 'N/A' }}</td>
+                                    <td>{{ $placement->internship->company->company_name ?? 'N/A' }}</td>
+                                    <td>{{ $placement->supervisor->name ?? 'Unassigned' }}</td>
+                                    <td>{{ $placement->start_date?->format('M d, Y') ?? 'N/A' }}</td>
+                                    <td>
+                                        <span class="badge badge-{{ $placement->status === 'active' ? 'success' : ($placement->status === 'completed' ? 'info' : 'danger') }}">
+                                            {{ ucfirst($placement->status) }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
-                <div class="col-md-4">
-                    <div class="p-3 bg-light rounded text-center">
-                        <i class="bi bi-magic display-6 text-warning"></i>
-                        <h6 class="mt-2 mb-1">Auto Placement</h6>
-                        <small class="text-muted">Last: Never</small>
-                    </div>
-                </div>
-            </div>
+            @endif
         </div>
     </div>
 </div>
