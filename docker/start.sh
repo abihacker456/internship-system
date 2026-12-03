@@ -24,7 +24,7 @@ fi
 php artisan storage:link 2>/dev/null || true
 
 # Start PHP-FPM in background
-php-fpm8.2 -D
+php-fpm -D
 
 # Start Nginx in foreground
 exec nginx -g "daemon off;"

@@ -11,6 +11,10 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\SupervisorController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/health', function () {
+    return response()->json(['status' => 'ok', 'time' => now()->toISOString()]);
+})->name('health');
+
 Route::get('/', function () {
     if (auth()->check()) {
         return redirect()->route(auth()->user()->role . '.dashboard');
