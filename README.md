@@ -1,14 +1,21 @@
 # Student Internship Matching and Placement Management System
 
+[![Laravel 12](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=flat&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP 8.2](https://img.shields.io/badge/PHP-8.2-777BB4?style=flat&logo=php&logoColor=white)](https://www.php.net)
+[![Tests](https://img.shields.io/badge/tests-51%20passing-brightgreen)](tests/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Deployment](https://img.shields.io/badge/deploy-Fly.io-8B5CF6?style=flat&logo=fly.io&logoColor=white)](docs/03-deployment.md)
+
 A complete web-based internship matching and placement management system built with **Laravel 12**, **Blade**, **Bootstrap 5**, and **Chart.js**. It connects students, companies, supervisors, and administrators in one workflow: internship posting, weighted matching, applications, placements, logbooks, evaluations, notifications, and reports.
 
-This project was built for a third-year Internet Programming course and is also documented as a Systems Analysis and Design project. It uses only free and open-source software and runs locally on Windows with XAMPP.
+This project was built for a third-year Internet Programming course and is also documented as a Systems Analysis and Design project. It uses only free and open-source software and runs locally on Windows with XAMPP, and deploys to a free Fly.io production environment.
 
 ---
 
 ## Table of Contents
 
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Technology Stack](#technology-stack)
 - [Requirements](#requirements)
 - [Installation on Windows with XAMPP](#installation-on-windows-with-xampp)
@@ -16,9 +23,13 @@ This project was built for a third-year Internet Programming course and is also 
 - [Matching Algorithm](#matching-algorithm)
 - [Business Rules](#business-rules)
 - [Testing](#testing)
+- [Deployment (Fly.io)](#deployment-flyio)
 - [Project Structure](#project-structure)
+- [Documentation](#documentation)
 - [Security Notes](#security-notes)
 - [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
@@ -75,6 +86,12 @@ This project was built for a third-year Internet Programming course and is also 
 - Accepted applications cannot exceed available slots.
 - Notifications for approvals, applications, placements, logbook reviews, evaluations, and announcements.
 - No-cache headers on authenticated pages so the browser back button cannot reveal protected pages after logout.
+
+---
+
+## Screenshots
+
+> The interface uses a custom teal design system (Bootstrap 5 + Chart.js) with a role-based sidebar, stat cards, and responsive layout. See `docs/` for the full Systems Analysis and Design diagrams.
 
 ---
 
@@ -300,7 +317,7 @@ The system enforces the following rules on the server, not just in the interface
 
 ## Testing
 
-The project includes **50 feature and unit tests** covering authentication, role isolation, applications, matching, placements, evaluations, announcements, and notifications.
+The project includes **51 tests** (50 feature tests + 1 unit test) covering authentication, role isolation, applications, matching, placements, evaluations, announcements, and notifications.
 
 Run the test suite:
 
@@ -329,6 +346,37 @@ Test coverage includes:
 - Supervisor and company evaluation authorization.
 - Announcement visibility and admin-only posting.
 - Notification ownership and read operations.
+
+---
+
+## Deployment (Fly.io)
+
+The application is containerised and deploys to a **free Fly.io** production environment (Linux VM, HTTPS, 3 GB persistent MySQL volume). The Docker image builds PHP 8.2 + Nginx, runs migrations and seeders on boot, and exposes a `/health` endpoint for Fly's health checks.
+
+**Live demo:** `https://internship-system.fly.dev`
+
+**Quick deploy:**
+
+```powershell
+# 1. Install the Fly CLI and log in
+iwr https://fly.io/install.ps1 -useb | iex
+fly auth login
+
+# 2. Create the MySQL app + volume (one-time)
+fly apps create internship-system-db
+fly volumes create mysql_data --size 3 --region ord --app internship-system-db
+fly machine run --app internship-system-db --region ord --vm-memory 512mb `
+  --volume mysql_data:/var/lib/mysql --port 3306:3306 `
+  -e MYSQL_ROOT_PASSWORD=RootPass123! -e MYSQL_DATABASE=internship_system `
+  -e MYSQL_USER=laravel -e MYSQL_PASSWORD=LaravelPass123! docker.io/library/mysql:8.0
+
+# 3. Set secrets and deploy
+fly secrets set DB_HOST=internship-system-db.internal DB_DATABASE=internship_system `
+  DB_USERNAME=laravel DB_PASSWORD=LaravelPass123! --app internship-system
+fly deploy --app internship-system
+```
+
+> The full step-by-step guide, free-tier limits, and troubleshooting are in [`docs/03-deployment.md`](docs/03-deployment.md).
 
 ---
 
@@ -390,7 +438,28 @@ tests/Feature/           # feature tests
 tests/Unit/              # unit tests
 public/css/app.css       # compiled design system (served directly)
 resources/css/app.css    # source design system
+
+Dockerfile               # PHP 8.2 + Nginx production image
+docker/nginx.conf        # Nginx server block (IPv6 + PHP-FPM)
+docker/start.sh          # entrypoint: migrate, seed, start FPM + Nginx
+fly.toml                 # Fly.io app + health-check configuration
+docs/                    # full project & course documentation
 ```
+
+---
+
+## Documentation
+
+This repository ships a complete documentation set for both developers and the Systems Analysis and Design course:
+
+| Document | Contents |
+|---|---|
+| [`docs/01-requirements.md`](docs/01-requirements.md) | Software Requirements Specification (SRS): scope, actors, functional & non-functional requirements |
+| [`docs/02-design.md`](docs/02-design.md) | System Design Document (SDD): architecture, ER model, use-case & sequence descriptions |
+| [`docs/03-deployment.md`](docs/03-deployment.md) | Production deployment on Fly.io (free tier), environment variables, operations |
+| [`docs/04-routes.md`](docs/04-routes.md) | Complete route & endpoint reference for all four roles |
+| [`docs/05-testing.md`](docs/05-testing.md) | Test strategy, coverage matrix, and how to run the suite |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Development workflow, coding standards, commit conventions |
 
 ---
 
@@ -439,6 +508,12 @@ The project exports placements as **CSV**, which opens directly in Excel or Goog
 
 ---
 
+## Contributing
+
+Contributions are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) for the development workflow, coding standards, and commit message conventions before opening a pull request.
+
+---
+
 ## License
 
-This project is provided for educational use. It uses the MIT-licensed Laravel framework and other free and open-source packages.
+This project is provided for educational use under the [MIT License](LICENSE). It uses the MIT-licensed Laravel framework and other free and open-source packages.
