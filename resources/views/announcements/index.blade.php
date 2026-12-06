@@ -4,11 +4,11 @@
 <div class="animate-fade-in">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="fw-bold mb-1">Announcements</h1>
-            <p class="text-muted mb-0">Updates from the internship coordinator</p>
+            <h1 class="fw-bold mb-1">{{ __('Announcements') }}</h1>
+            <p class="text-muted mb-0">{{ __('Updates from the internship coordinator') }}</p>
         </div>
         <a href="{{ route(auth()->user()->role . '.dashboard') }}" class="btn btn-ghost">
-            <i class="bi bi-arrow-left me-1"></i>Dashboard
+            <i class="bi bi-arrow-left me-1"></i>{{ __('Dashboard') }}
         </a>
     </div>
 
@@ -17,8 +17,8 @@
             <div class="card-body py-5">
                 <div class="empty-state">
                     <i class="bi bi-megaphone"></i>
-                    <h5>No Announcements</h5>
-                    <p class="small mb-0">There are no announcements at the moment.</p>
+                    <h5>{{ __('No Announcements') }}</h5>
+                    <p class="small mb-0">{{ __('There are no announcements at the moment.') }}</p>
                 </div>
             </div>
         </div>
@@ -34,7 +34,7 @@
                         <div class="card-body">
                             <p class="mb-3" style="white-space: pre-line;">{{ $announcement->body }}</p>
                             <small class="text-muted">
-                                <i class="bi bi-person-circle me-1"></i>Posted by {{ $announcement->admin->name ?? 'Administrator' }}
+                                <i class="bi bi-person-circle me-1"></i>{{ __('Posted by') }} {{ $announcement->admin->name ?? __('Administrator') }}
                                 &middot; {{ $announcement->created_at->diffForHumans() }}
                             </small>
                         </div>

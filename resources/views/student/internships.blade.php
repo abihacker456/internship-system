@@ -4,11 +4,11 @@
 <div class="animate-fade-in">
     <div class="d-flex justify-content-between align-items-center mb-5">
         <div>
-            <h1 class="fw-bold mb-1">Browse Internships</h1>
-            <p class="text-muted mb-0">Find your perfect internship match</p>
+            <h1 class="fw-bold mb-1">{{ __('Browse Internships') }}</h1>
+            <p class="text-muted mb-0">{{ __('Find your perfect internship match') }}</p>
         </div>
         <a href="{{ route('student.dashboard') }}" class="btn btn-ghost">
-            <i class="bi bi-arrow-left me-1"></i>Dashboard
+            <i class="bi bi-arrow-left me-1"></i>{{ __('Dashboard') }}
         </a>
     </div>
 
@@ -17,25 +17,25 @@
         <div class="card-body">
             <form method="GET" action="{{ route('student.internships') }}" class="row g-3" id="filterForm">
                 <div class="col-md-4">
-                    <label for="search" class="form-label visually-hidden">Search</label>
+                    <label for="search" class="form-label visually-hidden">{{ __('Search') }}</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-search"></i></span>
-                        <input type="text" id="search" name="search" class="form-control" value="{{ request('search') }}" placeholder="Search title, description, company...">
+                        <input type="text" id="search" name="search" class="form-control" value="{{ request('search') }}" placeholder="{{ __('Search title, description, company...') }}">
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <label for="department" class="form-label visually-hidden">Department</label>
+                    <label for="department" class="form-label visually-hidden">{{ __('Department') }}</label>
                     <select id="department" name="department" class="form-select">
-                        <option value="">All Departments</option>
+                        <option value="">{{ __('All Departments') }}</option>
                         @foreach($departments as $dept)
                             <option value="{{ $dept }}" {{ request('department') === $dept ? 'selected' : '' }}>{{ $dept }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div class="col-md-3">
-                    <label for="location" class="form-label visually-hidden">Location</label>
+                    <label for="location" class="form-label visually-hidden">{{ __('Location') }}</label>
                     <select id="location" name="location" class="form-select">
-                        <option value="">All Locations</option>
+                        <option value="">{{ __('All Locations') }}</option>
                         @foreach($locations as $loc)
                             <option value="{{ $loc }}" {{ request('location') === $loc ? 'selected' : '' }}>{{ $loc }}</option>
                         @endforeach
@@ -43,10 +43,10 @@
                 </div>
                 <div class="col-md-2 d-flex gap-2">
                     <button type="submit" class="btn btn-primary flex-grow-1">
-                        <i class="bi bi-funnel me-1"></i>Filter
+                        <i class="bi bi-funnel me-1"></i>{{ __('Filter') }}
                     </button>
                     @if(request()->hasAny(['search', 'department', 'location']))
-                        <a href="{{ route('student.internships') }}" class="btn btn-ghost">Clear</a>
+                        <a href="{{ route('student.internships') }}" class="btn btn-ghost">{{ __('Clear') }}</a>
                     @endif
                 </div>
             </form>
@@ -59,9 +59,9 @@
             <div class="card-body py-5">
                 <div class="empty-state">
                     <i class="bi bi-search"></i>
-                    <h5>No Internships Found</h5>
-                    <p>Try adjusting your filters or search terms to find more opportunities.</p>
-                    <a href="{{ route('student.internships') }}" class="btn btn-primary">Clear All Filters</a>
+                    <h5>{{ __('No Internships Found') }}</h5>
+                    <p>{{ __('Try adjusting your filters or search terms to find more opportunities.') }}</p>
+                    <a href="{{ route('student.internships') }}" class="btn btn-primary">{{ __('Clear All Filters') }}</a>
                 </div>
             </div>
         </div>
@@ -81,7 +81,7 @@
                                         <p class="text-muted small mb-0">{{ $internship->company->company_name }}</p>
                                     </div>
                                 </div>
-                                <span class="badge badge-success">{{ $internship->match_score ?? 0 }}% Match</span>
+                                <span class="badge badge-success">{{ $internship->match_score ?? 0 }}% {{ __('Match') }}</span>
                             </div>
 
                             <p class="text-muted small flex-grow-1">{{ Str::limit($internship->description, 120) }}</p>
@@ -95,7 +95,7 @@
                                         <i class="bi bi-geo-alt me-1"></i> {{ $internship->location }}
                                     </div>
                                     <div class="col-6">
-                                        <i class="bi bi-people me-1"></i> {{ $internship->slots }} slot{{ $internship->slots > 1 ? 's' : '' }}
+                                        <i class="bi bi-people me-1"></i> {{ $internship->slots }} {{ __('slots') }}
                                     </div>
                                     <div class="col-6">
                                         <i class="bi bi-calendar me-1"></i> {{ $internship->start_date->format('M d, Y') }}
@@ -108,14 +108,14 @@
                                             <span class="badge badge-secondary me-1 mb-1">{{ $skill->name }}</span>
                                         @endforeach
                                         @if($internship->skills->count() > 4)
-                                            <span class="text-muted small">+{{ $internship->skills->count() - 4 }} more</span>
+                                            <span class="text-muted small">+{{ $internship->skills->count() - 4 }} {{ __('more') }}</span>
                                         @endif
                                     </div>
                                 @endif
 
                                 <div class="d-flex gap-2">
-                                    <span class="badge badge-info flex-grow-1 text-center">Deadline: {{ $internship->deadline->format('M d, Y') }}</span>
-                                    <a href="{{ route('student.internship.detail', $internship) }}" class="btn btn-outline-primary btn-sm flex-grow-1">View Details</a>
+                                    <span class="badge badge-info flex-grow-1 text-center">{{ __('Deadline') }}: {{ $internship->deadline->format('M d, Y') }}</span>
+                                    <a href="{{ route('student.internship.detail', $internship) }}" class="btn btn-outline-primary btn-sm flex-grow-1">{{ __('View Details') }}</a>
                                 </div>
                             </div>
                         </div>

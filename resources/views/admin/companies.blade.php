@@ -4,11 +4,11 @@
 <div class="animate-fade-in">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="fw-bold mb-1">Company Management</h1>
-            <p class="text-muted mb-0">Approve, reject, and manage company accounts</p>
+            <h1 class="fw-bold mb-1">{{ __('Company Management') }}</h1>
+            <p class="text-muted mb-0">{{ __('Approve, reject, and manage company accounts') }}</p>
         </div>
         <a href="{{ route('admin.dashboard') }}" class="btn btn-ghost">
-            <i class="bi bi-arrow-left me-1"></i>Dashboard
+            <i class="bi bi-arrow-left me-1"></i>{{ __('Dashboard') }}
         </a>
     </div>
 
@@ -18,18 +18,18 @@
             <form method="GET" class="row g-3">
                 <div class="col-md-4">
                     <select name="status" class="form-select" onchange="this.form.submit()">
-                        <option value="">All Statuses</option>
-                        <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending</option>
-                        <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active</option>
-                        <option value="suspended" {{ request('status') === 'suspended' ? 'selected' : '' }}>Suspended</option>
+                        <option value="">{{ __('All Statuses') }}</option>
+                        <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>{{ __('Pending') }}</option>
+                        <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>{{ __('Active') }}</option>
+                        <option value="suspended" {{ request('status') === 'suspended' ? 'selected' : '' }}>{{ __('Suspended') }}</option>
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <input type="text" name="search" class="form-control" value="{{ request('search') }}" placeholder="Search company name or email...">
+                    <input type="text" name="search" class="form-control" value="{{ request('search') }}" placeholder="{{ __('Search company name or email...') }}">
                 </div>
                 <div class="col-md-4 d-flex gap-2">
                     @if(request()->hasAny(['status', 'search']))
-                        <a href="{{ route('admin.companies') }}" class="btn btn-ghost">Clear Filters</a>
+                        <a href="{{ route('admin.companies') }}" class="btn btn-ghost">{{ __('Clear Filters') }}</a>
                     @endif
                 </div>
             </form>
@@ -42,19 +42,19 @@
             @if($companies->isEmpty())
                 <div class="empty-state py-5">
                     <i class="bi bi-buildings"></i>
-                    <h5>No Companies Found</h5>
-                    <p class="small mb-0">No companies match your current filters.</p>
+                    <h5>{{ __('No Companies Found') }}</h5>
+                    <p class="small mb-0">{{ __('No companies match your current filters.') }}</p>
                 </div>
             @else
                 <div class="table-responsive">
                     <table class="table table-hover mb-0">
                         <thead>
                             <tr>
-                                <th>Company</th>
-                                <th>Status</th>
-                                <th class="text-center">Internships</th>
-                                <th class="d-none d-lg-table-cell text-nowrap">Registered</th>
-                                <th class="text-end">Actions</th>
+                                <th>{{ __('Company') }}</th>
+                                <th>{{ __('Status') }}</th>
+                                <th class="text-center">{{ __('Internships') }}</th>
+                                <th class="d-none d-lg-table-cell text-nowrap">{{ __('Registered') }}</th>
+                                <th class="text-end">{{ __('Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -74,7 +74,7 @@
                                                 default => 'secondary',
                                             };
                                         @endphp
-                                        <span class="badge badge-{{ $statusClass }}">{{ ucfirst($company->user->status) }}</span>
+                                        <span class="badge badge-{{ $statusClass }}">{{ __($company->user->status) }}</span>
                                     </td>
                                     <td class="text-center">{{ $company->internships->count() }}</td>
                                     <td class="d-none d-lg-table-cell text-nowrap">{{ $company->created_at->format('M d, Y') }}</td>
@@ -83,13 +83,13 @@
                                             @if($company->user->status === 'pending')
                                                 <form action="{{ route('admin.company.approve', $company) }}" method="POST" style="display:inline;">
                                                     @csrf
-                                                    <button type="submit" class="btn btn-sm btn-success" title="Approve" onclick="return confirm('Approve this company?')">
+                                                    <button type="submit" class="btn btn-sm btn-success" title="{{ __('Approve') }}" onclick="return confirm('{{ __('Approve this company?') }}')">
                                                         <i class="bi bi-check"></i>
                                                     </button>
                                                 </form>
                                                 <form action="{{ route('admin.company.reject', $company) }}" method="POST" style="display:inline;">
                                                     @csrf
-                                                    <button type="submit" class="btn btn-sm btn-danger" title="Reject" onclick="return confirm('Reject this company?')">
+                                                    <button type="submit" class="btn btn-sm btn-danger" title="{{ __('Reject') }}" onclick="return confirm('{{ __('Reject this company?') }}')">
                                                         <i class="bi bi-x"></i>
                                                     </button>
                                                 </form>
@@ -97,7 +97,7 @@
                                                 <form action="{{ route('admin.user.status', $company->user) }}" method="POST" style="display:inline;">
                                                     @csrf
                                                     <input type="hidden" name="status" value="suspended">
-                                                    <button type="submit" class="btn btn-sm btn-warning" title="Suspend" onclick="return confirm('Suspend this company?')">
+                                                    <button type="submit" class="btn btn-sm btn-warning" title="{{ __('Suspend') }}" onclick="return confirm('{{ __('Suspend this company?') }}')">
                                                         <i class="bi bi-pause"></i>
                                                     </button>
                                                 </form>
@@ -105,7 +105,7 @@
                                                 <form action="{{ route('admin.user.status', $company->user) }}" method="POST" style="display:inline;">
                                                     @csrf
                                                     <input type="hidden" name="status" value="active">
-                                                    <button type="submit" class="btn btn-sm btn-success" title="Activate" onclick="return confirm('Activate this company?')">
+                                                    <button type="submit" class="btn btn-sm btn-success" title="{{ __('Activate') }}" onclick="return confirm('{{ __('Activate this company?') }}')">
                                                         <i class="bi bi-play"></i>
                                                     </button>
                                                 </form>

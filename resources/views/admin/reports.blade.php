@@ -4,11 +4,11 @@
 <div class="animate-fade-in">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="fw-bold mb-1">Reports & Export</h1>
-            <p class="text-muted mb-0">Generate and download placement reports</p>
+            <h1 class="fw-bold mb-1">{{ __('Reports & Export') }}</h1>
+            <p class="text-muted mb-0">{{ __('Generate and download placement reports') }}</p>
         </div>
         <a href="{{ route('admin.dashboard') }}" class="btn btn-ghost">
-            <i class="bi bi-arrow-left me-1"></i>Dashboard
+            <i class="bi bi-arrow-left me-1"></i>{{ __('Dashboard') }}
         </a>
     </div>
 
@@ -20,10 +20,10 @@
                     <div class="avatar avatar-xl mx-auto mb-4" style="background: var(--primary-bg); color: var(--primary);">
                         <i class="bi bi-file-earmark-pdf"></i>
                     </div>
-                    <h5 class="fw-semibold mb-2">Placement Report (PDF)</h5>
-                    <p class="text-muted small mb-4">Download all active placements as a formatted PDF report with student details, internship info, and supervisor assignments.</p>
+                    <h5 class="fw-semibold mb-2">{{ __('Placement Report (PDF)') }}</h5>
+                    <p class="text-muted small mb-4">{{ __('Download all active placements as a formatted PDF report with student details, internship info, and supervisor assignments.') }}</p>
                     <a href="{{ route('admin.placements.export.pdf') }}" class="btn btn-primary">
-                        <i class="bi bi-download me-1"></i>Download PDF
+                        <i class="bi bi-download me-1"></i>{{ __('Download PDF') }}
                     </a>
                 </div>
             </div>
@@ -35,10 +35,10 @@
                     <div class="avatar avatar-xl mx-auto mb-4" style="background: var(--success-bg); color: var(--success);">
                         <i class="bi bi-file-earmark-spreadsheet"></i>
                     </div>
-                    <h5 class="fw-semibold mb-2">Placement Report (CSV)</h5>
-                    <p class="text-muted small mb-4">Download all active placements as a CSV spreadsheet for further analysis and filtering in Excel or Google Sheets.</p>
+                    <h5 class="fw-semibold mb-2">{{ __('Placement Report (CSV)') }}</h5>
+                    <p class="text-muted small mb-4">{{ __('Download all active placements as a CSV spreadsheet for further analysis and filtering in Excel or Google Sheets.') }}</p>
                     <a href="{{ route('admin.placements.export.excel') }}" class="btn btn-success">
-                        <i class="bi bi-download me-1"></i>Download CSV
+                        <i class="bi bi-download me-1"></i>{{ __('Download CSV') }}
                     </a>
                 </div>
             </div>
@@ -50,10 +50,10 @@
                     <div class="avatar avatar-xl mx-auto mb-4" style="background: var(--info-bg); color: var(--info);">
                         <i class="bi bi-bar-chart"></i>
                     </div>
-                    <h5 class="fw-semibold mb-2">Placement Statistics</h5>
-                    <p class="text-muted small mb-4">View key placement metrics and analytics.</p>
+                    <h5 class="fw-semibold mb-2">{{ __('Placement Statistics') }}</h5>
+                    <p class="text-muted small mb-4">{{ __('View key placement metrics and analytics.') }}</p>
                     <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#statsModal">
-                        <i class="bi bi-graph-up me-1"></i>View Stats
+                        <i class="bi bi-graph-up me-1"></i>{{ __('View Stats') }}
                     </button>
                 </div>
             </div>
@@ -65,10 +65,10 @@
                     <div class="avatar avatar-xl mx-auto mb-4" style="background: var(--warning-bg); color: var(--warning);">
                         <i class="bi bi-person-check"></i>
                     </div>
-                    <h5 class="fw-semibold mb-2">Student Status</h5>
-                    <p class="text-muted small mb-4">Overview of placed vs unplaced students.</p>
+                    <h5 class="fw-semibold mb-2">{{ __('Student Status') }}</h5>
+                    <p class="text-muted small mb-4">{{ __('Overview of placed vs unplaced students.') }}</p>
                     <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#studentStatusModal">
-                        <i class="bi bi-people me-1"></i>View Details
+                        <i class="bi bi-people me-1"></i>{{ __('View Details') }}
                     </button>
                 </div>
             </div>
@@ -80,7 +80,7 @@
         <div class="col-lg-6">
             <div class="card animate-fade-in stagger-2">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0"><i class="bi bi-pie-chart me-2"></i>Placement Overview</h5>
+                    <h5 class="mb-0"><i class="bi bi-pie-chart me-2"></i>{{ __('Placement Overview') }}</h5>
                 </div>
                 <div class="card-body">
                     @php
@@ -93,25 +93,25 @@
                         <div class="col-4">
                             <div class="stat-card primary mb-0">
                                 <div class="value">{{ $totalStudents }}</div>
-                                <div class="label">Total Students</div>
+                                <div class="label">{{ __('Total Students') }}</div>
                             </div>
                         </div>
                         <div class="col-4">
                             <div class="stat-card success mb-0">
                                 <div class="value">{{ $placedStudents }}</div>
-                                <div class="label">Placed</div>
+                                <div class="label">{{ __('Placed') }}</div>
                             </div>
                         </div>
                         <div class="col-4">
                             <div class="stat-card warning mb-0">
                                 <div class="value">{{ $unplacedStudents }}</div>
-                                <div class="label">Unplaced</div>
+                                <div class="label">{{ __('Unplaced') }}</div>
                             </div>
                         </div>
                     </div>
                     <div class="mt-4">
                         <div class="d-flex justify-content-between mb-2">
-                            <span class="fw-medium">Placement Rate</span>
+                            <span class="fw-medium">{{ __('Placement Rate') }}</span>
                             <span class="fw-bold text-primary">{{ $placementRate }}%</span>
                         </div>
                         <div class="progress" style="height: 12px;">
@@ -125,7 +125,7 @@
         <div class="col-lg-6">
             <div class="card animate-fade-in stagger-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0"><i class="bi bi-buildings me-2"></i>Internships by Department</h5>
+                    <h5 class="mb-0"><i class="bi bi-buildings me-2"></i>{{ __('Internships by Department') }}</h5>
                 </div>
                 <div class="card-body">
                     @php
@@ -138,13 +138,13 @@
                     @if($deptStats->isEmpty())
                         <div class="empty-state py-4">
                             <i class="bi bi-buildings"></i>
-                            <p class="small mb-0">No internship data available</p>
+                            <p class="small mb-0">{{ __('No internship data available') }}</p>
                         </div>
                     @else
                         <div class="table-responsive">
                             <table class="table table-sm mb-0">
                                 <thead>
-                                    <tr><th>Department</th><th>Internships</th><th>Visual</th></tr>
+                                    <tr><th>{{ __('Department') }}</th><th>{{ __('Internships') }}</th><th>{{ __('Visual') }}</th></tr>
                                 </thead>
                                 <tbody>
                                     @foreach($deptStats as $item)
@@ -170,13 +170,13 @@
     <!-- Recent Placements -->
     <div class="card animate-fade-in stagger-4">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Latest Placements</h5>
+            <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>{{ __('Latest Placements') }}</h5>
             <div class="d-flex gap-2">
                 <a href="{{ route('admin.placements.export.pdf') }}" class="btn btn-sm btn-outline-danger">
-                    <i class="bi bi-file-earmark-pdf me-1"></i>PDF
+                    <i class="bi bi-file-earmark-pdf me-1"></i>{{ __('PDF') }}
                 </a>
                 <a href="{{ route('admin.placements.export.excel') }}" class="btn btn-sm btn-outline-success">
-                    <i class="bi bi-file-earmark-spreadsheet me-1"></i>CSV
+                    <i class="bi bi-file-earmark-spreadsheet me-1"></i>{{ __('CSV') }}
                 </a>
             </div>
         </div>
@@ -191,20 +191,20 @@
             @if($recentPlacements->isEmpty())
                 <div class="empty-state py-5">
                     <i class="bi bi-briefcase"></i>
-                    <h5>No Placements Yet</h5>
-                    <p class="small mb-0">Create a placement or run auto-placement to see it here.</p>
+                    <h5>{{ __('No Placements Yet') }}</h5>
+                    <p class="small mb-0">{{ __('Create a placement or run auto-placement to see it here.') }}</p>
                 </div>
             @else
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead>
                             <tr>
-                                <th>Student</th>
-                                <th>Internship</th>
-                                <th>Company</th>
-                                <th>Supervisor</th>
-                                <th>Start Date</th>
-                                <th>Status</th>
+                                <th>{{ __('Student') }}</th>
+                                <th>{{ __('Internship') }}</th>
+                                <th>{{ __('Company') }}</th>
+                                <th>{{ __('Supervisor') }}</th>
+                                <th>{{ __('Start Date') }}</th>
+                                <th>{{ __('Status') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -220,7 +220,7 @@
                                     <td>{{ $placement->start_date?->format('M d, Y') ?? 'N/A' }}</td>
                                     <td>
                                         <span class="badge badge-{{ $placement->status === 'active' ? 'success' : ($placement->status === 'completed' ? 'info' : 'danger') }}">
-                                            {{ ucfirst($placement->status) }}
+                                            {{ __($placement->status) }}
                                         </span>
                                     </td>
                                 </tr>
@@ -238,7 +238,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="bi bi-bar-chart me-2"></i>Detailed Placement Statistics</h5>
+                <h5 class="modal-title"><i class="bi bi-bar-chart me-2"></i>{{ __('Detailed Placement Statistics') }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -258,67 +258,67 @@
                         <div class="stat-card primary h-100">
                             <div class="icon"><i class="bi bi-mortarboard"></i></div>
                             <div class="value">{{ $totalStudents }}</div>
-                            <div class="label">Total Students</div>
+                            <div class="label">{{ __('Total Students') }}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="stat-card success h-100">
                             <div class="icon"><i class="bi bi-buildings"></i></div>
                             <div class="value">{{ $totalCompanies }}</div>
-                            <div class="label">Total Companies</div>
+                            <div class="label">{{ __('Total Companies') }}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="stat-card info h-100">
                             <div class="icon"><i class="bi bi-briefcase"></i></div>
                             <div class="value">{{ $totalInternships }}</div>
-                            <div class="label">Total Internships</div>
+                            <div class="label">{{ __('Total Internships') }}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="stat-card warning h-100">
                             <div class="icon"><i class="bi bi-file-earmark-text"></i></div>
                             <div class="value">{{ $totalApplications }}</div>
-                            <div class="label">Total Applications</div>
+                            <div class="label">{{ __('Total Applications') }}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="stat-card success h-100">
                             <div class="icon"><i class="bi bi-check-circle"></i></div>
                             <div class="value">{{ $activePlacements }}</div>
-                            <div class="label">Active Placements</div>
+                            <div class="label">{{ __('Active Placements') }}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="stat-card info h-100">
                             <div class="icon"><i class="bi bi-archive"></i></div>
                             <div class="value">{{ $completedPlacements }}</div>
-                            <div class="label">Completed</div>
+                            <div class="label">{{ __('Completed') }}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="stat-card warning h-100">
                             <div class="icon"><i class="bi bi-hourglass-split"></i></div>
                             <div class="value">{{ $pendingApps }}</div>
-                            <div class="label">Pending Applications</div>
+                            <div class="label">{{ __('Pending Applications') }}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="stat-card success h-100">
                             <div class="icon"><i class="bi bi-check-circle-fill"></i></div>
                             <div class="value">{{ $acceptedApps }}</div>
-                            <div class="label">Accepted</div>
+                            <div class="label">{{ __('Accepted') }}</div>
                         </div>
                     </div>
                 </div>
 
                 <hr class="my-4">
 
-                <h6 class="fw-semibold mb-3">Application Status Breakdown</h6>
+                <h6 class="fw-semibold mb-3">{{ __('Application Status Breakdown') }}</h6>
                 <div class="table-responsive">
                     <table class="table table-sm">
                         <thead>
-                            <tr><th>Status</th><th>Count</th><th>Percentage</th></tr>
+                            <tr><th>{{ __('Status') }}</th><th>{{ __('Count') }}</th><th>{{ __('Percentage') }}</th></tr>
                         </thead>
                         <tbody>
                             @php
@@ -334,7 +334,7 @@
                                     $pct = $total > 0 ? round(($count / $total) * 100, 1) : 0;
                                 @endphp
                                 <tr>
-                                    <td><span class="badge badge-{{ match($status) { 'accepted' => 'success', 'rejected' => 'danger', 'shortlisted' => 'info', 'withdrawn' => 'secondary', default => 'warning' } }}">{{ ucfirst($status) }}</span></td>
+                                    <td><span class="badge badge-{{ match($status) { 'accepted' => 'success', 'rejected' => 'danger', 'shortlisted' => 'info', 'withdrawn' => 'secondary', default => 'warning' } }}">{{ __($status) }}</span></td>
                                     <td>{{ $count }}</td>
                                     <td>
                                         <div class="progress" style="height: 6px; width: 100px;">
@@ -349,7 +349,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">{{ __('Close') }}</button>
             </div>
         </div>
     </div>
@@ -360,7 +360,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="bi bi-people me-2"></i>Student Placement Status</h5>
+                <h5 class="modal-title"><i class="bi bi-people me-2"></i>{{ __('Student Placement Status') }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -373,25 +373,25 @@
                         <div class="stat-card success h-100">
                             <div class="icon"><i class="bi bi-check-circle"></i></div>
                             <div class="value">{{ $placed->count() }}</div>
-                            <div class="label">Placed Students</div>
+                            <div class="label">{{ __('Placed Students') }}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="stat-card warning h-100">
                             <div class="icon"><i class="bi bi-person-x"></i></div>
                             <div class="value">{{ $unplaced->count() }}</div>
-                            <div class="label">Unplaced Students</div>
+                            <div class="label">{{ __('Unplaced Students') }}</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="row g-4">
                     <div class="col-md-6">
-                        <h6 class="fw-semibold mb-3"><i class="bi bi-check-circle text-success me-2"></i>Placed Students ({{ $placed->count() }})</h6>
+                        <h6 class="fw-semibold mb-3"><i class="bi bi-check-circle text-success me-2"></i>{{ __('Placed Students') }} ({{ $placed->count() }})</h6>
                         <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
                             <table class="table table-sm table-hover mb-0">
                                 <thead class="table-light sticky-top">
-                                    <tr><th>Student</th><th>Internship</th><th>Company</th><th>Start</th></tr>
+                                    <tr><th>{{ __('Student') }}</th><th>{{ __('Internship') }}</th><th>{{ __('Company') }}</th><th>{{ __('Start') }}</th></tr>
                                 </thead>
                                 <tbody>
                                     @foreach($placed as $p)
@@ -407,11 +407,11 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <h6 class="fw-semibold mb-3"><i class="bi bi-person-x text-warning me-2"></i>Unplaced Students ({{ $unplaced->count() }})</h6>
+                        <h6 class="fw-semibold mb-3"><i class="bi bi-person-x text-warning me-2"></i>{{ __('Unplaced Students') }} ({{ $unplaced->count() }})</h6>
                         <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
                             <table class="table table-sm table-hover mb-0">
                                 <thead class="table-light sticky-top">
-                                    <tr><th>Student</th><th>Department</th><th>GPA</th><th>Skills</th></tr>
+                                    <tr><th>{{ __('Student') }}</th><th>{{ __('Department') }}</th><th>{{ __('GPA') }}</th><th>{{ __('Skills') }}</th></tr>
                                 </thead>
                                 <tbody>
                                     @foreach($unplaced as $s)
@@ -429,8 +429,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Close</button>
-                <a href="{{ route('admin.placements.export.pdf') }}" class="btn btn-danger">Export Placed (PDF)</a>
+                <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">{{ __('Close') }}</button>
+                <a href="{{ route('admin.placements.export.pdf') }}" class="btn btn-danger">{{ __('Export Placed (PDF)') }}</a>
             </div>
         </div>
     </div>

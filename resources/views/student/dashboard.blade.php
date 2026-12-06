@@ -4,11 +4,11 @@
 <div class="animate-fade-in">
     <div class="d-flex justify-content-between align-items-center mb-5">
         <div>
-            <h1 class="fw-bold mb-1">Dashboard</h1>
-            <p class="text-muted mb-0">Welcome back, <strong>{{ auth()->user()->name }}</strong></p>
+            <h1 class="fw-bold mb-1">{{ __('Dashboard') }}</h1>
+            <p class="text-muted mb-0">{{ __('Welcome back,') }} <strong>{{ auth()->user()->name }}</strong></p>
         </div>
         <div class="d-none d-md-flex">
-            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 fs-6">{{ ucfirst(auth()->user()->role) }}</span>
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 fs-6">{{ __(ucfirst(auth()->user()->role)) }}</span>
         </div>
     </div>
 
@@ -18,7 +18,7 @@
             <div class="stat-card primary animate-fade-in stagger-1">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
-                        <div class="label">Total Applications</div>
+                        <div class="label">{{ __('Total Applications') }}</div>
                         <div class="value">{{ $applicationsCount ?? 0 }}</div>
                     </div>
                     <div class="icon"><i class="bi bi-file-earmark-text"></i></div>
@@ -29,8 +29,8 @@
             <div class="stat-card {{ $hasPlacement ? 'success' : 'warning' }} animate-fade-in stagger-2">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
-                        <div class="label">Active Placement</div>
-                        <div class="value">{{ $hasPlacement ? 'Yes' : 'No' }}</div>
+                        <div class="label">{{ __('Active Placement') }}</div>
+                        <div class="value">{{ $hasPlacement ? __('Yes') : __('No') }}</div>
                     </div>
                     <div class="icon"><i class="bi bi-briefcase"></i></div>
                 </div>
@@ -40,7 +40,7 @@
             <div class="stat-card info animate-fade-in stagger-3">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
-                        <div class="label">Logbook Entries</div>
+                        <div class="label">{{ __('Logbook Entries') }}</div>
                         <div class="value">{{ $logbookCount ?? 0 }}</div>
                     </div>
                     <div class="icon"><i class="bi bi-journal-text"></i></div>
@@ -51,8 +51,8 @@
             <div class="stat-card {{ $profileComplete ? 'success' : 'danger' }} animate-fade-in stagger-4">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
-                        <div class="label">Profile Complete</div>
-                        <div class="value">{{ $profileComplete ? '100%' : 'Incomplete' }}</div>
+                        <div class="label">{{ __('Profile Complete') }}</div>
+                        <div class="value">{{ $profileComplete ? '100%' : __('Incomplete') }}</div>
                     </div>
                     <div class="icon"><i class="bi bi-person-check"></i></div>
                 </div>
@@ -65,16 +65,16 @@
         <div class="col-lg-7">
             <div class="card h-100 animate-fade-in stagger-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0"><i class="bi bi-lightbulb me-2"></i>Recommended for You</h5>
-                    <a href="{{ route('student.internships') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                    <h5 class="mb-0"><i class="bi bi-lightbulb me-2"></i>{{ __('Recommended for You') }}</h5>
+                    <a href="{{ route('student.internships') }}" class="btn btn-sm btn-outline-primary">{{ __('View All') }}</a>
                 </div>
                 <div class="card-body p-0">
                     @if($recommended->isEmpty())
                         <div class="empty-state">
                             <i class="bi bi-graph-up"></i>
-                            <h5>No Recommendations Yet</h5>
-                            <p>Complete your profile with skills, department, GPA, and preferred location to get personalized internship recommendations.</p>
-                            <a href="{{ route('student.profile') }}" class="btn btn-primary">Complete Profile</a>
+                            <h5>{{ __('No Recommendations Yet') }}</h5>
+                            <p>{{ __('Complete your profile with skills, department, GPA, and preferred location to get personalized internship recommendations.') }}</p>
+                            <a href="{{ route('student.profile') }}" class="btn btn-primary">{{ __('Complete Profile') }}</a>
                         </div>
                     @else
                         <div class="list-group list-group-flush">
@@ -89,7 +89,7 @@
                                                 <h6 class="mb-1 fw-semibold">{{ $internship->title }}</h6>
                                                 <p class="text-muted small mb-1">{{ $internship->company->company_name }} <i class="bi bi-geo-alt ms-2 me-1"></i>{{ $internship->location }}</p>
                                             </div>
-                                            <span class="badge bg-success">{{ $internship->match_score }}% Match</span>
+                                            <span class="badge bg-success">{{ $internship->match_score }}% {{ __('Match') }}</span>
                                         </div>
                                         <div class="d-flex gap-3 text-muted small">
                                             <span><i class="bi bi-buildings me-1"></i>{{ $internship->department }}</span>
@@ -109,26 +109,26 @@
         <div class="col-lg-5">
             <div class="card h-100 animate-fade-in stagger-4">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Recent Applications</h5>
-                    <a href="{{ route('student.applications') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                    <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>{{ __('Recent Applications') }}</h5>
+                    <a href="{{ route('student.applications') }}" class="btn btn-sm btn-outline-primary">{{ __('View All') }}</a>
                 </div>
                 <div class="card-body p-0">
                     @if($recentApplications->isEmpty())
                         <div class="empty-state py-5">
                             <i class="bi bi-inbox"></i>
-                            <h5>No Applications Yet</h5>
-                            <p>Start applying to internships to see your applications here.</p>
-                            <a href="{{ route('student.internships') }}" class="btn btn-primary">Browse Internships</a>
+                            <h5>{{ __('No Applications Yet') }}</h5>
+                            <p>{{ __('Start applying to internships to see your applications here.') }}</p>
+                            <a href="{{ route('student.internships') }}" class="btn btn-primary">{{ __('Browse Internships') }}</a>
                         </div>
                     @else
                         <div class="table-responsive">
                             <table class="table table-hover mb-0">
                                 <thead>
                                     <tr>
-                                        <th>Internship</th>
-                                        <th>Company</th>
-                                        <th>Status</th>
-                                        <th>Date</th>
+                                        <th>{{ __('Internship') }}</th>
+                                        <th>{{ __('Company') }}</th>
+                                        <th>{{ __('Status') }}</th>
+                                        <th>{{ __('Date') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -149,7 +149,7 @@
                                                         default => 'warning',
                                                     };
                                                 @endphp
-                                                <span class="badge badge-{{ $badgeClass }}">{{ ucfirst($app->status) }}</span>
+                                                <span class="badge badge-{{ $badgeClass }}">{{ __($app->status) }}</span>
                                             </td>
                                             <td data-label="Date">{{ $app->created_at->format('M d, Y') }}</td>
                                         </tr>
@@ -173,11 +173,11 @@
                         <div class="d-flex align-items-center gap-3">
                             <div class="avatar avatar-md" style="background: #fef3c7; color: var(--warning);"><i class="bi bi-exclamation-triangle"></i></div>
                             <div>
-                                <h5 class="mb-1">Complete Your Profile</h5>
-                                <p class="text-muted mb-0">Add your skills, department, GPA, and CV to unlock personalized recommendations and apply to internships.</p>
+                                <h5 class="mb-1">{{ __('Complete Your Profile') }}</h5>
+                                <p class="text-muted mb-0">{{ __('Add your skills, department, GPA, and CV to unlock personalized recommendations and apply to internships.') }}</p>
                             </div>
                         </div>
-                        <a href="{{ route('student.profile') }}" class="btn btn-warning">Complete Now</a>
+                        <a href="{{ route('student.profile') }}" class="btn btn-warning">{{ __('Complete Now') }}</a>
                     </div>
                 </div>
             </div>

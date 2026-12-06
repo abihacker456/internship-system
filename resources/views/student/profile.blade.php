@@ -4,11 +4,11 @@
 <div class="animate-fade-in">
     <div class="d-flex justify-content-between align-items-center mb-5">
         <div>
-            <h1 class="fw-bold mb-1">Profile Settings</h1>
-            <p class="text-muted mb-0">Manage your personal information and preferences</p>
+            <h1 class="fw-bold mb-1">{{ __('Profile Settings') }}</h1>
+            <p class="text-muted mb-0">{{ __('Manage your personal information and preferences') }}</p>
         </div>
         <a href="{{ route('student.dashboard') }}" class="btn btn-ghost">
-            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+            <i class="bi bi-arrow-left me-1"></i>{{ __('Back to Dashboard') }}
         </a>
     </div>
 
@@ -17,11 +17,11 @@
         <div class="col-lg-8">
             <div class="card animate-fade-in stagger-1">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0"><i class="bi bi-person me-2"></i>Personal Information</h5>
+                    <h5 class="mb-0"><i class="bi bi-person me-2"></i>{{ __('Personal Information') }}</h5>
                     @if($student->exists)
-                        <span class="badge badge-success">Profile Saved</span>
+                        <span class="badge badge-success">{{ __('Profile Saved') }}</span>
                     @else
-                        <span class="badge badge-warning">New Profile</span>
+                        <span class="badge badge-warning">{{ __('New Profile') }}</span>
                     @endif
                 </div>
                 <div class="card-body">
@@ -31,10 +31,10 @@
 
                         <div class="row g-4">
                             <div class="col-md-6">
-                                <label for="student_no" class="form-label">Student Number <span class="text-danger">*</span></label>
+                                <label for="student_no" class="form-label">{{ __('Student Number') }} <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-badge"></i></span>
-                                    <input type="text" id="student_no" name="student_no" class="form-control @error('student_no') is-invalid @enderror" value="{{ $student->student_no ?? old('student_no') }}" required placeholder="STU2024001">
+                                    <input type="text" id="student_no" name="student_no" class="form-control @error('student_no') is-invalid @enderror" value="{{ $student->student_no ?? old('student_no') }}" required placeholder="{{ __('STU2024001') }}">
                                 </div>
                                 @error('student_no')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -42,10 +42,10 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="department" class="form-label">Department <span class="text-danger">*</span></label>
+                                <label for="department" class="form-label">{{ __('Department') }} <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-buildings"></i></span>
-                                    <input type="text" id="department" name="department" class="form-control @error('department') is-invalid @enderror" value="{{ $student->department ?? old('department') }}" required placeholder="Computer Science">
+                                    <input type="text" id="department" name="department" class="form-control @error('department') is-invalid @enderror" value="{{ $student->department ?? old('department') }}" required placeholder="{{ __('Computer Science') }}">
                                 </div>
                                 @error('department')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -53,7 +53,7 @@
                             </div>
 
                             <div class="col-md-4">
-                                <label for="gpa" class="form-label">GPA</label>
+                                <label for="gpa" class="form-label">{{ __('GPA') }}</label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-award"></i></span>
                                     <input type="number" step="0.01" min="0" max="4" id="gpa" name="gpa" class="form-control @error('gpa') is-invalid @enderror" value="{{ $student->gpa ?? old('gpa') }}" placeholder="3.75">
@@ -61,14 +61,14 @@
                                 @error('gpa')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
-                                <div class="form-text">Scale: 0.00 - 4.00</div>
+                                <div class="form-text">{{ __('Scale: 0.00 - 4.00') }}</div>
                             </div>
 
                             <div class="col-md-4">
-                                <label for="preferred_location" class="form-label">Preferred Location</label>
+                                <label for="preferred_location" class="form-label">{{ __('Preferred Location') }}</label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
-                                    <input type="text" id="preferred_location" name="preferred_location" class="form-control @error('preferred_location') is-invalid @enderror" value="{{ $student->preferred_location ?? old('preferred_location') }}" placeholder="New York, NY">
+                                    <input type="text" id="preferred_location" name="preferred_location" class="form-control @error('preferred_location') is-invalid @enderror" value="{{ $student->preferred_location ?? old('preferred_location') }}" placeholder="{{ __('New York, NY') }}">
                                 </div>
                                 @error('preferred_location')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -76,7 +76,7 @@
                             </div>
 
                             <div class="col-md-4">
-                                <label for="available_from" class="form-label">Available From</label>
+                                <label for="available_from" class="form-label">{{ __('Available From') }}</label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="bi bi-calendar"></i></span>
                                     <input type="date" id="available_from" name="available_from" class="form-control @error('available_from') is-invalid @enderror" value="{{ $student->available_from ? $student->available_from->format('Y-m-d') : old('available_from') }}">
@@ -90,11 +90,11 @@
                         <hr class="my-4">
 
                         <div class="mb-4">
-                            <label class="form-label">Skills</label>
-                            <p class="form-text mt-0 mb-3">Select the skills you have. These are used to calculate your match score against internship requirements.</p>
+                            <label class="form-label">{{ __('Skills') }}</label>
+                            <p class="form-text mt-0 mb-3">{{ __('Select the skills you have. These are used to calculate your match score against internship requirements.') }}</p>
                             @if($skills->isEmpty())
                                 <div class="alert alert-info border-0 mb-0">
-                                    <i class="bi bi-info-circle me-2"></i>No skills are available yet. Please contact an administrator.
+                                    <i class="bi bi-info-circle me-2"></i>{{ __('No skills are available yet. Please contact an administrator.') }}
                                 </div>
                             @else
                                 <div class="row g-2">
@@ -120,35 +120,35 @@
                         <hr class="my-4">
 
                         <div class="mb-4">
-                            <label class="form-label">CV / Resume <span class="text-danger">*</span></label>
+                            <label class="form-label">{{ __('CV / Resume') }} <span class="text-danger">*</span></label>
                             @if($student->cv_path)
                                 <div class="d-flex align-items-center gap-3 p-3 bg-light rounded mb-3">
                                     <div class="avatar avatar-md" style="background: var(--primary-bg); color: var(--primary);"><i class="bi bi-file-earmark-pdf"></i></div>
                                     <div class="flex-grow-1">
                                         <div class="fw-medium">{{ basename($student->cv_path) }}</div>
-                                        <small class="text-muted">Currently uploaded</small>
+                                        <small class="text-muted">{{ __('Currently uploaded') }}</small>
                                     </div>
                                     <a href="{{ route('student.cv.download') }}" class="btn btn-sm btn-outline-primary">
-                                        <i class="bi bi-download me-1"></i>Download
+                                        <i class="bi bi-download me-1"></i>{{ __('Download') }}
                                     </a>
                                 </div>
                             @else
                                 <div class="alert alert-info border-0">
-                                    <i class="bi bi-info-circle me-2"></i>No CV uploaded yet. Please upload your resume (PDF only, max 2MB).
+                                    <i class="bi bi-info-circle me-2"></i>{{ __('No CV uploaded yet. Please upload your resume (PDF only, max 2MB).') }}
                                 </div>
                             @endif
                             <input type="file" id="cv" name="cv" class="form-control @error('cv') is-invalid @enderror" accept=".pdf">
                             @error('cv')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
-                            <div class="form-text">Upload a new CV to replace the current one. PDF only, maximum 2MB.</div>
+                            <div class="form-text">{{ __('Upload a new CV to replace the current one. PDF only, maximum 2MB.') }}</div>
                         </div>
 
                         <div class="d-flex gap-3">
                             <button type="submit" class="btn btn-primary btn-lg">
-                                <i class="bi bi-save me-2"></i>Save Profile
+                                <i class="bi bi-save me-2"></i>{{ __('Save Profile') }}
                             </button>
-                            <a href="{{ route('student.dashboard') }}" class="btn btn-ghost btn-lg">Cancel</a>
+                            <a href="{{ route('student.dashboard') }}" class="btn btn-ghost btn-lg">{{ __('Cancel') }}</a>
                         </div>
                     </form>
                 </div>
@@ -159,17 +159,17 @@
         <div class="col-lg-4">
             <div class="card animate-fade-in stagger-2">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0"><i class="bi bi-tags me-2"></i>Your Skills</h5>
+                    <h5 class="mb-0"><i class="bi bi-tags me-2"></i>{{ __('Your Skills') }}</h5>
                     @if($student->skills->isNotEmpty())
-                        <span class="badge badge-primary">{{ $student->skills->count() }} skills</span>
+                        <span class="badge badge-primary">{{ $student->skills->count() }} {{ __('Skills') }}</span>
                     @endif
                 </div>
                 <div class="card-body">
                     @if($student->skills->isEmpty())
                         <div class="empty-state py-4">
                             <i class="bi bi-tag"></i>
-                            <h6>No Skills Added</h6>
-                            <p class="small">Ask an admin to add skills to the system, then they'll appear here for selection.</p>
+                            <h6>{{ __('No Skills Added') }}</h6>
+                            <p class="small">{{ __("Ask an admin to add skills to the system, then they'll appear here for selection.") }}</p>
                         </div>
                     @else
                         <div class="d-flex flex-wrap gap-2">
@@ -192,7 +192,7 @@
             <!-- Profile Completion Progress -->
             <div class="card mt-4 animate-fade-in stagger-3">
                 <div class="card-header">
-                    <h5 class="mb-0"><i class="bi bi-graph-up me-2"></i>Profile Completion</h5>
+                    <h5 class="mb-0"><i class="bi bi-graph-up me-2"></i>{{ __('Profile Completion') }}</h5>
                 </div>
                 <div class="card-body">
                     @php
@@ -211,8 +211,8 @@
 
                     <div class="mb-4">
                         <div class="d-flex justify-content-between mb-2">
-                            <span class="fw-medium">{{ $percentage }}% Complete</span>
-                            <span class="text-muted">{{ $completed }}/{{ $total }} fields</span>
+                            <span class="fw-medium">{{ $percentage }}% {{ __('Complete') }}</span>
+                            <span class="text-muted">{{ $completed }}/{{ $total }} {{ __('fields') }}</span>
                         </div>
                         <div class="progress">
                             <div class="progress-bar bg-{{ $percentage === 100 ? 'success' : 'primary' }}" role="progressbar" style="width: {{ $percentage }}%"></div>

@@ -8,17 +8,17 @@
             <div class="avatar avatar-xl mx-auto mb-4" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);">
                 <i class="bi bi-mortarboard"></i>
             </div>
-            <h1 class="display-4 fw-bold mb-3">Internship Matching System</h1>
+            <h1 class="display-4 fw-bold mb-3">{{ __('Internship Matching System') }}</h1>
             <p class="lead text-muted mb-4 max-w-2xl mx-auto">
                 Connecting students with companies through intelligent matching. 
                 Find your perfect internship or discover talented candidates.
             </p>
             <div class="d-flex gap-3 justify-content-center flex-wrap">
                 <a href="{{ route('register') }}" class="btn btn-primary btn-lg px-4">
-                    <i class="bi bi-person-plus me-2"></i>Get Started Free
+                    <i class="bi bi-person-plus me-2"></i>{{ __('Get Started Free') }}
                 </a>
                 <a href="{{ route('login') }}" class="btn btn-outline-primary btn-lg px-4">
-                    <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                    <i class="bi bi-box-arrow-in-right me-2"></i>{{ __('Sign In') }}
                 </a>
             </div>
         </div>
@@ -31,8 +31,8 @@
                         <div class="avatar avatar-lg mx-auto mb-3" style="background: var(--primary-bg); color: var(--primary);">
                             <i class="bi bi-lightbulb"></i>
                         </div>
-                        <h5 class="fw-semibold">Smart Matching</h5>
-                        <p class="text-muted small">A transparent weighted-scoring algorithm matches students to internships based on skills, department, GPA, location, and availability.</p>
+                        <h5 class="fw-semibold">{{ __('Smart Matching') }}</h5>
+                        <p class="text-muted small">{{ __('A transparent weighted-scoring algorithm matches students to internships based on skills, department, GPA, location, and availability.') }}</p>
                     </div>
                 </div>
             </div>
@@ -42,8 +42,8 @@
                         <div class="avatar avatar-lg mx-auto mb-3" style="background: var(--success-bg); color: var(--success);">
                             <i class="bi bi-graph-up"></i>
                         </div>
-                        <h5 class="fw-semibold">Real-time Analytics</h5>
-                        <p class="text-muted small">Comprehensive dashboards for admins, companies, and supervisors with placement rates, application trends, and exportable reports.</p>
+                        <h5 class="fw-semibold">{{ __('Real-time Analytics') }}</h5>
+                        <p class="text-muted small">{{ __('Comprehensive dashboards for admins, companies, and supervisors with placement rates, application trends, and exportable reports.') }}</p>
                     </div>
                 </div>
             </div>
@@ -53,8 +53,8 @@
                         <div class="avatar avatar-lg mx-auto mb-3" style="background: var(--info-bg); color: var(--info);">
                             <i class="bi bi-journal-text"></i>
                         </div>
-                        <h5 class="fw-semibold">Complete Workflow</h5>
-                        <p class="text-muted small">From application to placement, logbook tracking, evaluations, and reporting - all in one platform.</p>
+                        <h5 class="fw-semibold">{{ __('Complete Workflow') }}</h5>
+                        <p class="text-muted small">{{ __('From application to placement, logbook tracking, evaluations, and reporting - all in one platform.') }}</p>
                     </div>
                 </div>
             </div>
@@ -68,12 +68,12 @@
                         <div class="avatar avatar-lg mx-auto mb-3" style="background: var(--primary-bg); color: var(--primary);">
                             <i class="bi bi-mortarboard"></i>
                         </div>
-                        <h5 class="fw-semibold">Students</h5>
-                        <p class="text-muted small mb-3">Browse internships, get personalized recommendations, apply with one click, track applications, and maintain weekly logbooks.</p>
+                        <h5 class="fw-semibold">{{ __('Students') }}</h5>
+                        <p class="text-muted small mb-3">{{ __('Browse internships, get personalized recommendations, apply with one click, track applications, and maintain weekly logbooks.') }}</p>
                         <ul class="list-unstyled small text-muted">
-                            <li><i class="bi bi-check text-success me-1"></i>Smart recommendations</li>
-                            <li><i class="bi bi-check text-success me-1"></i>Application tracking</li>
-                            <li><i class="bi bi-check text-success me-1"></i>Weekly logbook</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('Smart recommendations') }}</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('Application tracking') }}</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('Weekly logbook') }}</li>
                         </ul>
                     </div>
                 </div>
@@ -84,12 +84,12 @@
                         <div class="avatar avatar-lg mx-auto mb-3" style="background: var(--success-bg); color: var(--success);">
                             <i class="bi bi-buildings"></i>
                         </div>
-                        <h5 class="fw-semibold">Companies</h5>
-                        <p class="text-muted small mb-3">Post internships, review ranked applicants, manage multiple positions, and evaluate interns.</p>
+                        <h5 class="fw-semibold">{{ __('Companies') }}</h5>
+                        <p class="text-muted small mb-3">{{ __('Post internships, review ranked applicants, manage multiple positions, and evaluate interns.') }}</p>
                         <ul class="list-unstyled small text-muted">
-                            <li><i class="bi bi-check text-success me-1"></i>Post & manage internships</li>
-                            <li><i class="bi bi-check text-success me-1"></i>Ranked applicants</li>
-                            <li><i class="bi bi-check text-success me-1"></i>Evaluation tools</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('Post & manage internships') }}</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('Ranked applicants') }}</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('Evaluation tools') }}</li>
                         </ul>
                     </div>
                 </div>
@@ -100,12 +100,12 @@
                         <div class="avatar avatar-lg mx-auto mb-3" style="background: var(--danger-bg); color: var(--danger);">
                             <i class="bi bi-shield-check"></i>
                         </div>
-                        <h5 class="fw-semibold">Admins</h5>
-                        <p class="text-muted small mb-3">Approve companies, manage users, create placements, run auto-matching, generate reports.</p>
+                        <h5 class="fw-semibold">{{ __('Admins') }}</h5>
+                        <p class="text-muted small mb-3">{{ __('Approve companies, manage users, create placements, run auto-matching, generate reports.') }}</p>
                         <ul class="list-unstyled small text-muted">
-                            <li><i class="bi bi-check text-success me-1"></i>Company approval</li>
-                            <li><i class="bi bi-check text-success me-1"></i>Auto placement</li>
-                            <li><i class="bi bi-check text-success me-1"></i>PDF/CSV export</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('Company approval') }}</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('Auto placement') }}</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('PDF/CSV export') }}</li>
                         </ul>
                     </div>
                 </div>
@@ -116,12 +116,12 @@
                         <div class="avatar avatar-lg mx-auto mb-3" style="background: var(--info-bg); color: var(--info);">
                             <i class="bi bi-person-check"></i>
                         </div>
-                        <h5 class="fw-semibold">Supervisors</h5>
-                        <p class="text-muted small mb-3">Review student logbooks, provide feedback, grade evaluations, track progress.</p>
+                        <h5 class="fw-semibold">{{ __('Supervisors') }}</h5>
+                        <p class="text-muted small mb-3">{{ __('Review student logbooks, provide feedback, grade evaluations, track progress.') }}</p>
                         <ul class="list-unstyled small text-muted">
-                            <li><i class="bi bi-check text-success me-1"></i>Logbook review</li>
-                            <li><i class="bi bi-check text-success me-1"></i>Evaluations</li>
-                            <li><i class="bi bi-check text-success me-1"></i>Progress tracking</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('Logbook review') }}</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('Evaluations') }}</li>
+                            <li><i class="bi bi-check text-success me-1"></i>{{ __('Progress tracking') }}</li>
                         </ul>
                     </div>
                 </div>
@@ -131,34 +131,34 @@
         <!-- Demo Credentials -->
         <div class="card border-0 bg-light animate-fade-in stagger-5">
             <div class="card-body p-4">
-                <h5 class="fw-semibold mb-3"><i class="bi bi-key me-2"></i>Demo Credentials</h5>
+                <h5 class="fw-semibold mb-3"><i class="bi bi-key me-2"></i>{{ __('Demo Credentials') }}</h5>
                 <div class="row g-3">
                     <div class="col-md-3">
                         <div class="p-3 bg-white rounded border">
-                            <strong class="d-block text-primary">Admin</strong>
+                            <strong class="d-block text-primary">{{ __('Admin') }}</strong>
                             <code class="small">admin@test.com</code>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="p-3 bg-white rounded border">
-                            <strong class="d-block text-success">Student</strong>
+                            <strong class="d-block text-success">{{ __('Student') }}</strong>
                             <code class="small">student1@test.com</code>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="p-3 bg-white rounded border">
-                            <strong class="d-block text-info">Company</strong>
+                            <strong class="d-block text-info">{{ __('Company') }}</strong>
                             <code class="small">company1@test.com</code>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="p-3 bg-white rounded border">
-                            <strong class="d-block text-warning">Supervisor</strong>
+                            <strong class="d-block text-warning">{{ __('Supervisor') }}</strong>
                             <code class="small">supervisor1@test.com</code>
                         </div>
                     </div>
                 </div>
-                <p class="text-muted small mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>All demo passwords are: <code>password</code></p>
+                <p class="text-muted small mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>{{ __('All demo passwords are:') }} <code>password</code></p>
             </div>
         </div>
     </div>

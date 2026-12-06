@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanyInternshipController;
 use App\Http\Controllers\EvaluationController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\SupervisorController;
@@ -21,6 +22,9 @@ Route::get('/', function () {
     }
     return view('welcome');
 })->name('home');
+
+// Interface language (available to guests and authenticated users)
+Route::get('/language/{locale}', [LanguageController::class, 'switch'])->name('language.switch');
 
 // Guest routes
 Route::middleware('guest')->group(function () {

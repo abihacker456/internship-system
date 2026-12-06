@@ -3,9 +3,9 @@
 @section('content')
 <div class="animate-fade-in">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="fw-bold mb-1">All Assigned Students</h1>
+        <h1 class="fw-bold mb-1">{{ __('All Assigned Students') }}</h1>
         <a href="{{ route('supervisor.dashboard') }}" class="btn btn-ghost">
-            <i class="bi bi-arrow-left me-1"></i>Dashboard
+            <i class="bi bi-arrow-left me-1"></i>{{ __('Dashboard') }}
         </a>
     </div>
 
@@ -14,8 +14,8 @@
             <div class="card-body py-5">
                 <div class="empty-state">
                     <i class="bi bi-people"></i>
-                    <h5>No Assigned Students</h5>
-                    <p class="small mb-0">You don't have any students assigned yet.</p>
+                    <h5>{{ __('No Assigned Students') }}</h5>
+                    <p class="small mb-0">{{ __("You don't have any students assigned yet.") }}</p>
                 </div>
             </div>
         </div>
@@ -26,11 +26,11 @@
                     <table class="table table-hover mb-0">
                         <thead>
                             <tr>
-                                <th>Student</th>
-                                <th>Internship</th>
-                                <th class="text-center">Entries</th>
-                                <th>Status</th>
-                                <th class="text-end">Actions</th>
+                                <th>{{ __('Student') }}</th>
+                                <th>{{ __('Internship') }}</th>
+                                <th class="text-center">{{ __('Entries') }}</th>
+                                <th>{{ __('Status') }}</th>
+                                <th class="text-end">{{ __('Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -44,7 +44,7 @@
                                     <td>
                                         <div class="fw-medium">{{ $student->placement->internship->title ?? 'N/A' }}</div>
                                         <small class="text-muted d-block">{{ $student->placement->internship->company->company_name ?? 'N/A' }}</small>
-                                        <small class="text-muted">Starts {{ $student->placement->start_date?->format('M d, Y') ?? 'N/A' }}</small>
+                                        <small class="text-muted">{{ __('Starts') }} {{ $student->placement->start_date?->format('M d, Y') ?? 'N/A' }}</small>
                                     </td>
                                     <td class="text-center">
                                         <span class="badge badge-primary">{{ $student->placement->logbookEntries->count() }}</span>
@@ -58,19 +58,19 @@
                                                 default => 'secondary',
                                             };
                                         @endphp
-                                        <span class="badge badge-{{ $statusClass }}">{{ ucfirst($student->placement->status) }}</span>
+                                        <span class="badge badge-{{ $statusClass }}">{{ __($student->placement->status) }}</span>
                                     </td>
                                     <td class="text-end">
                                         <div class="d-flex flex-column gap-1 align-items-end">
                                             <a href="{{ route('supervisor.logbook', $student->placement) }}"
                                                class="btn btn-sm btn-outline-primary"
-                                               title="Review logbook"
+                                               title="{{ __('Review logbook') }}"
                                                aria-label="Review logbook for {{ $student->user->name }}">
                                                 <i class="bi bi-journal-text"></i>
                                             </a>
                                             <a href="{{ route('supervisor.placements.evaluate', $student->placement) }}"
                                                class="btn btn-sm btn-outline-success"
-                                               title="Evaluate placement"
+                                               title="{{ __('Evaluate placement') }}"
                                                aria-label="Evaluate placement for {{ $student->user->name }}">
                                                 <i class="bi bi-clipboard-check"></i>
                                             </a>

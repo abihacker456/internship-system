@@ -7,8 +7,8 @@
             <a href="{{ route('company.internships.index') }}" class="btn btn-ghost mb-2">
                 <i class="bi bi-arrow-left me-1"></i>Back to Internships
             </a>
-            <h1 class="fw-bold mb-1">Post New Internship</h1>
-            <p class="text-muted mb-0">Create an internship opportunity for students</p>
+            <h1 class="fw-bold mb-1">{{ __('Post New Internship') }}</h1>
+            <p class="text-muted mb-0">{{ __('Create an internship opportunity for students') }}</p>
         </div>
     </div>
 
@@ -20,7 +20,7 @@
                 <div class="row g-4">
                     <div class="col-12">
                         <label for="title" class="form-label">Internship Title <span class="text-danger">*</span></label>
-                        <input type="text" id="title" name="title" class="form-control" value="{{ old('title') }}" required placeholder="e.g., Software Engineering Intern">
+                        <input type="text" id="title" name="title" class="form-control" value="{{ old('title') }}" required placeholder="{{ __('e.g., Software Engineering Intern') }}">
                         @error('title')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -28,7 +28,7 @@
 
                     <div class="col-12">
                         <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
-                        <textarea id="description" name="description" class="form-control" rows="5" required placeholder="Describe the role, responsibilities, requirements, and benefits...">{{ old('description') }}</textarea>
+                        <textarea id="description" name="description" class="form-control" rows="5" required placeholder="{{ __('Describe the role, responsibilities, requirements, and benefits...') }}">{{ old('description') }}</textarea>
                         @error('description')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -36,7 +36,7 @@
 
                     <div class="col-md-6">
                         <label for="department" class="form-label">Department <span class="text-danger">*</span></label>
-                        <input type="text" id="department" name="department" class="form-control" value="{{ old('department') }}" required placeholder="e.g., Computer Science">
+                        <input type="text" id="department" name="department" class="form-control" value="{{ old('department') }}" required placeholder="{{ __('e.g., Computer Science') }}">
                         @error('department')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -44,7 +44,7 @@
 
                     <div class="col-md-6">
                         <label for="location" class="form-label">Location <span class="text-danger">*</span></label>
-                        <input type="text" id="location" name="location" class="form-control" value="{{ old('location') }}" required placeholder="e.g., New York, NY">
+                        <input type="text" id="location" name="location" class="form-control" value="{{ old('location') }}" required placeholder="{{ __('e.g., New York, NY') }}">
                         @error('location')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -75,7 +75,7 @@
                     </div>
 
                     <div class="col-12">
-                        <label class="form-label">Required Skills</label>
+                        <label class="form-label">{{ __('Required Skills') }}</label>
                         <div class="row g-2" id="skillsContainer">
                             @foreach($skills as $skill)
                                 <div class="col-md-4 col-sm-6">
@@ -95,7 +95,7 @@
                 <hr class="my-4">
 
                 <div class="d-flex gap-3 justify-content-end">
-                    <a href="{{ route('company.internships.index') }}" class="btn btn-ghost btn-lg">Cancel</a>
+                    <a href="{{ route('company.internships.index') }}" class="btn btn-ghost btn-lg">{{ __('Cancel') }}</a>
                     <button type="submit" class="btn btn-primary btn-lg">
                         <i class="bi bi-send me-2"></i>Post Internship
                     </button>

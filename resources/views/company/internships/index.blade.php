@@ -5,7 +5,7 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h1 class="fw-bold mb-1">My Internships</h1>
-            <p class="text-muted mb-0">Manage your posted internships</p>
+            <p class="text-muted mb-0">{{ __('Manage your posted internships') }}</p>
         </div>
         <a href="{{ route('company.internships.create') }}" class="btn btn-primary">
             <i class="bi bi-plus-circle me-2"></i>Post New Internship
@@ -17,8 +17,8 @@
             <div class="card-body py-5">
                 <div class="empty-state">
                     <i class="bi bi-briefcase"></i>
-                    <h5>No Internships Posted Yet</h5>
-                    <p>Create your first internship to start receiving applications from students.</p>
+                    <h5>{{ __('No Internships Posted Yet') }}</h5>
+                    <p>{{ __('Create your first internship to start receiving applications from students.') }}</p>
                     <a href="{{ route('company.internships.create') }}" class="btn btn-primary">
                         <i class="bi bi-plus-circle me-2"></i>Post Your First Internship
                     </a>
@@ -42,7 +42,7 @@
                                         'closed' => 'secondary',
                                     };
                                 @endphp
-                                <span class="badge badge-{{ $statusClass }}">{{ ucfirst($internship->status) }}</span>
+                                <span class="badge badge-{{ $statusClass }}">{{ __($internship->status) }}</span>
                             </div>
 
                             <div class="row g-3 text-muted small mb-3">
@@ -50,13 +50,13 @@
                                     <i class="bi bi-calendar me-1"></i> {{ $internship->start_date->format('M d, Y') }}
                                 </div>
                                 <div class="col-6">
-                                    <i class="bi bi-clock me-1"></i> Deadline: {{ $internship->deadline->format('M d, Y') }}
+                                    <i class="bi bi-clock me-1"></i> {{ __('Deadline') }}: {{ $internship->deadline->format('M d, Y') }}
                                 </div>
                                 <div class="col-6">
-                                    <i class="bi bi-people me-1"></i> {{ $internship->slots }} slot{{ $internship->slots > 1 ? 's' : '' }}
+                                    <i class="bi bi-people me-1"></i> {{ $internship->slots }} {{ __('slots') }}
                                 </div>
                                 <div class="col-6">
-                                    <i class="bi bi-file-text me-1"></i> {{ $internship->applications_count }} application{{ $internship->applications_count !== 1 ? 's' : '' }}
+                                    <i class="bi bi-file-text me-1"></i> {{ $internship->applications_count }} {{ __('applications') }}
                                 </div>
                             </div>
 
@@ -66,7 +66,7 @@
                                         <span class="badge badge-secondary me-1">{{ $skill->name }}</span>
                                     @endforeach
                                     @if($internship->skills->count() > 5)
-                                        <span class="text-muted small">+{{ $internship->skills->count() - 5 }} more</span>
+                                        <span class="text-muted small">+{{ $internship->skills->count() - 5 }} {{ __('more') }}</span>
                                     @endif
                                 </div>
                             @endif

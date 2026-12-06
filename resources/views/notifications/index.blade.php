@@ -4,9 +4,9 @@
 <div class="animate-fade-in">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="fw-bold mb-1">Notifications</h1>
+            <h1 class="fw-bold mb-1">{{ __('Notifications') }}</h1>
             <p class="text-muted mb-0">
-                {{ $unreadCount }} unread of {{ $notifications->total() }} total
+                {{ $unreadCount }} {{ __('unread of') }} {{ $notifications->total() }} {{ __('total') }}
             </p>
         </div>
         <div class="d-flex gap-2">
@@ -14,12 +14,12 @@
                 <form action="{{ route('notifications.read-all') }}" method="POST">
                     @csrf
                     <button type="submit" class="btn btn-outline-primary">
-                        <i class="bi bi-check2-all me-1"></i>Mark All Read
+                        <i class="bi bi-check2-all me-1"></i>{{ __('Mark All Read') }}
                     </button>
                 </form>
             @endif
             <a href="{{ route(auth()->user()->role . '.dashboard') }}" class="btn btn-ghost">
-                <i class="bi bi-arrow-left me-1"></i>Dashboard
+                <i class="bi bi-arrow-left me-1"></i>{{ __('Dashboard') }}
             </a>
         </div>
     </div>
@@ -29,8 +29,8 @@
             <div class="card-body py-5">
                 <div class="empty-state">
                     <i class="bi bi-bell-slash"></i>
-                    <h5>No Notifications</h5>
-                    <p class="small mb-0">You're all caught up.</p>
+                    <h5>{{ __('No Notifications') }}</h5>
+                    <p class="small mb-0">{{ __("You're all caught up.") }}</p>
                 </div>
             </div>
         </div>
@@ -51,12 +51,12 @@
                         @if(!$notification->is_read)
                             <form action="{{ route('notifications.read', $notification) }}" method="POST">
                                 @csrf
-                                <button type="submit" class="btn btn-sm btn-ghost" title="Mark as read">
+                                <button type="submit" class="btn btn-sm btn-ghost" title="{{ __('Mark as read') }}">
                                     <i class="bi bi-check-lg"></i>
                                 </button>
                             </form>
                         @else
-                            <span class="badge badge-secondary">Read</span>
+                            <span class="badge badge-secondary">{{ __('Read') }}</span>
                         @endif
                     </div>
                 @endforeach

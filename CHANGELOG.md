@@ -21,11 +21,16 @@ All notable changes to this project are documented here. The format follows [Kee
 - Responsive teal design system served from `public/css/app.css`, with no Node build step.
 - Demo seeder: 20 students, 10 approved companies plus 1 pending company, 30 internships, 4 supervisors, applications, placements, weekly logbook entries, evaluations, and generated PDF CVs. The seeder uses a fixed random seed, so demo data is reproducible.
 - README screenshot gallery for the administrator, student, company, and supervisor views.
-- Feature test suite: 51 tests / 116 assertions covering authentication, applications, matching, placements, evaluations, announcements, and notifications.
+- Feature test suite: 56 tests / 129 assertions covering authentication, applications, matching, placements, evaluations, announcements, notifications, and language switching.
+- Multilingual interface: English, Amharic (`am`), and Afaan Oromoo (`om`), selectable from a header dropdown and remembered in the session and a cookie.
 - Docker image (PHP 8.2-FPM + Nginx) and Fly.io deployment configuration with a `/health` endpoint.
 - Documentation set: README, SRS, SDD, deployment guide, route reference, testing strategy, project proposal, and defense pack.
 - `php artisan docs:pdf` command that renders the Markdown documentation to styled, paginated PDFs.
 - MIT license, contribution guide, security policy, issue forms, pull-request template, and GitHub Actions CI.
+
+### Changed
+
+- Interface language can be switched between English, Amharic, and Afaan Oromoo without re-login; the choice persists via session and cookie.
 
 ### Security
 
