@@ -322,11 +322,11 @@ main {
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--secondary);
-    padding: 1rem 1.25rem;
+    padding: 0.85rem 0.9rem;
 }
 
 .table tbody td {
-    padding: 1rem 1.25rem;
+    padding: 0.85rem 0.9rem;
     vertical-align: middle;
     border-bottom: 1px solid var(--border);
     font-size: 0.9375rem;

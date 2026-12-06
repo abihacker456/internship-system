@@ -82,7 +82,7 @@
                 <div class="card h-100 border-success animate-fade-in stagger-2">
                     <div class="card-body text-center p-4">
                         <div class="avatar avatar-lg mx-auto mb-3" style="background: var(--success-bg); color: var(--success);">
-                            <i class="bi bi-building"></i>
+                            <i class="bi bi-buildings"></i>
                         </div>
                         <h5 class="fw-semibold">Companies</h5>
                         <p class="text-muted small mb-3">Post internships, review ranked applicants, manage multiple positions, and evaluate interns.</p>

@@ -125,7 +125,7 @@
         <div class="col-lg-6">
             <div class="card animate-fade-in stagger-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0"><i class="bi bi-building me-2"></i>Internships by Department</h5>
+                    <h5 class="mb-0"><i class="bi bi-buildings me-2"></i>Internships by Department</h5>
                 </div>
                 <div class="card-body">
                     @php
@@ -137,7 +137,7 @@
                     @endphp
                     @if($deptStats->isEmpty())
                         <div class="empty-state py-4">
-                            <i class="bi bi-building"></i>
+                            <i class="bi bi-buildings"></i>
                             <p class="small mb-0">No internship data available</p>
                         </div>
                     @else
@@ -263,7 +263,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="stat-card success h-100">
-                            <div class="icon"><i class="bi bi-building"></i></div>
+                            <div class="icon"><i class="bi bi-buildings"></i></div>
                             <div class="value">{{ $totalCompanies }}</div>
                             <div class="label">Total Companies</div>
                         </div>

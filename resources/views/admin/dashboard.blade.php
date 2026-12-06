@@ -29,7 +29,7 @@
                         <div class="label">Total Companies</div>
                         <div class="value">{{ $stats['total_companies'] }}</div>
                     </div>
-                    <div class="icon"><i class="bi bi-building"></i></div>
+                    <div class="icon"><i class="bi bi-buildings"></i></div>
                 </div>
             </div>
         </div>

@@ -75,7 +75,7 @@
                                 <div class="form-check">
                                     <input class="form-check-input" type="radio" name="role" id="role_company" value="company" {{ old('role') === 'company' ? 'checked' : '' }}>
                                     <label class="form-check-label w-100 p-3 border rounded text-center h-100 cursor-pointer d-flex flex-column align-items-center justify-content-center" for="role_company">
-                                        <i class="bi bi-building display-6 text-success"></i>
+                                        <i class="bi bi-buildings display-6 text-success"></i>
                                         <span class="fw-medium mt-2">Company</span>
                                         <small class="text-muted">Offering internships</small>
                                     </label>

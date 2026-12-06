@@ -126,6 +126,7 @@ All passwords are `password`.
 | Students | `student1@test.com` … `student20@test.com` |
 | Companies | `company1@test.com` … `company10@test.com` |
 | Supervisors | `supervisor1@test.com` … `supervisor4@test.com` |
+| Pending company | `pending.company@test.com` (approve it from the admin area) |
 
 ---
 

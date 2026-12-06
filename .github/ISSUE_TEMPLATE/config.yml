@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/abihacker456/internship-system/blob/main/docs/README.md
+    about: Setup, routes, testing, and deployment guides.
+  - name: Security report
+    url: https://github.com/abihacker456/internship-system/security/policy
+    about: Please report vulnerabilities privately, not as a public issue.

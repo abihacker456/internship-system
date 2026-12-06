@@ -44,7 +44,7 @@
                             <div class="col-md-6">
                                 <label for="department" class="form-label">Department <span class="text-danger">*</span></label>
                                 <div class="input-group">
-                                    <span class="input-group-text"><i class="bi bi-building"></i></span>
+                                    <span class="input-group-text"><i class="bi bi-buildings"></i></span>
                                     <input type="text" id="department" name="department" class="form-control @error('department') is-invalid @enderror" value="{{ $student->department ?? old('department') }}" required placeholder="Computer Science">
                                 </div>
                                 @error('department')

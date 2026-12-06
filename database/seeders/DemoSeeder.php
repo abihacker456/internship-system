@@ -6,6 +6,7 @@ use App\Models\Application;
 use App\Models\Company;
 use App\Models\Evaluation;
 use App\Models\Internship;
+use App\Models\LogbookEntry;
 use App\Models\Placement;
 use App\Models\Skill;
 use App\Models\Student;
@@ -19,6 +20,10 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
+        // Fix the random seed so every fresh seed produces the same demo dataset.
+        // This keeps the documented demo accounts, internships and counts stable.
+        mt_srand(20261205);
+
         $skills = Skill::all();
         $skillIds = $skills->pluck('id')->all();
 
@@ -94,7 +99,23 @@ class DemoSeeder extends Seeder
             $companies[] = $company;
         }
 
-        $this->command->info('Created ' . count($companies) . ' companies');
+        // One pending company so the administrator approval flow can be demonstrated.
+        $pendingUser = User::create([
+            'name' => 'Blue Nile Software HR',
+            'email' => 'pending.company@test.com',
+            'password' => Hash::make('password'),
+            'role' => 'company',
+            'status' => 'pending',
+        ]);
+
+        Company::create([
+            'user_id' => $pendingUser->id,
+            'company_name' => 'Blue Nile Software',
+            'location' => $locations[array_rand($locations)],
+            'description' => 'A newly registered company awaiting administrator approval. Use this account to demonstrate the approval workflow.',
+        ]);
+
+        $this->command->info('Created ' . count($companies) . ' approved companies and 1 pending company');
 
         // Create 30 internships
         $internshipTitles = [
@@ -206,11 +227,32 @@ class DemoSeeder extends Seeder
 
         $this->command->info('Created ' . count($supervisorNames) . ' supervisors');
 
-        // Assign supervisors to placements and create sample evaluations.
+        // Assign supervisors to placements, add logbook entries, and create sample evaluations.
         $allPlacements = Placement::with('internship.company')->get();
         foreach ($allPlacements as $index => $placement) {
             $supervisor = $supervisors[$index % count($supervisors)];
             $placement->update(['supervisor_id' => $supervisor->id]);
+
+            $activities = [
+                'Orientation and environment setup; reviewed the team wiki, repository structure, and development workflow.',
+                'Implemented the first assigned module and opened a pull request for review.',
+                'Addressed review comments, added input validation, and wrote unit tests for the module.',
+                'Joined sprint planning and paired with a senior developer on API integration.',
+                'Documented the module and presented a short progress update at the team stand-up.',
+            ];
+
+            $entryCount = 2 + ($index % 3);
+
+            for ($week = 1; $week <= $entryCount; $week++) {
+                LogbookEntry::create([
+                    'placement_id' => $placement->id,
+                    'week_no' => $week,
+                    'activities' => $activities[($week - 1) % count($activities)],
+                    'supervisor_comment' => $week === 1
+                        ? 'Good start — keep documenting what you learn each week.'
+                        : null,
+                ]);
+            }
 
             if ($index % 2 === 0) {
                 Evaluation::create([
@@ -233,7 +275,7 @@ class DemoSeeder extends Seeder
             }
         }
 
-        $this->command->info('Assigned supervisors and created sample evaluations');
+        $this->command->info('Assigned supervisors, created logbook entries and sample evaluations');
 
         $this->command->info('=== DEMO DATA CREATED ===');
         $this->command->info('Demo Login Credentials:');

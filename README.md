@@ -93,6 +93,18 @@ This project was built for a third-year Internet Programming course and is also 
 
 > The interface uses a custom teal design system (Bootstrap 5 + Chart.js) with a role-based sidebar, stat cards, and responsive layout. See `docs/` for the full Systems Analysis and Design diagrams.
 
+| Administrator dashboard | Company approval |
+|---|---|
+| ![Admin dashboard](docs/screenshots/admin-dashboard.jpg) | ![Company management](docs/screenshots/admin-companies.jpg) |
+
+| Student internships (ranked by match) | Match score breakdown |
+|---|---|
+| ![Student internships](docs/screenshots/student-internships.jpg) | ![Internship detail](docs/screenshots/student-internship-detail.jpg) |
+
+| Company applicants | Supervisor logbook review |
+|---|---|
+| ![Company applicants](docs/screenshots/company-applicants.jpg) | ![Supervisor logbook](docs/screenshots/supervisor-logbook.jpg) |
+
 ---
 
 ## Technology Stack
@@ -215,15 +227,16 @@ No public symlink is needed because CVs are intentionally private.
 C:\xampp\php\php.exe artisan migrate:fresh --seed
 ```
 
-This creates all tables and realistic demo data:
+This creates all tables and realistic demo data. The seeder uses a fixed random seed, so the accounts and records below are identical on every run:
 
 - 1 administrator
 - 20 students with profiles, skills, and generated PDF CVs
-- 10 companies
+- 10 approved companies plus 1 pending company for the approval demo
 - 30 internships with required skills
-- 60+ applications
+- 72 applications
 - 8 placements with supervisors
 - 4 supervisors
+- Weekly logbook entries with supervisor comments
 - Sample evaluations
 - 47 skills
 
@@ -257,6 +270,9 @@ password
 | Students | `student1@test.com` through `student20@test.com` |
 | Companies | `company1@test.com` through `company10@test.com` |
 | Supervisors | `supervisor1@test.com` through `supervisor4@test.com` |
+| Pending company (approval demo) | `pending.company@test.com` |
+
+The pending company is seeded so you can demonstrate the administrator approval workflow. It becomes usable after an administrator approves it.
 
 The welcome page also displays these credentials for convenience.
 
@@ -459,7 +475,22 @@ This repository ships a complete documentation set for both developers and the S
 | [`docs/03-deployment.md`](docs/03-deployment.md) | Production deployment on Fly.io (free tier), environment variables, operations |
 | [`docs/04-routes.md`](docs/04-routes.md) | Complete route & endpoint reference for all four roles |
 | [`docs/05-testing.md`](docs/05-testing.md) | Test strategy, coverage matrix, and how to run the suite |
+| [`docs/06-proposal.md`](docs/06-proposal.md) | Project proposal: problem, objectives, scope, methodology, timeline, budget, risks |
+| [`docs/07-defense-presentation.md`](docs/07-defense-presentation.md) | Defense pack: slide outline, speaker notes, demo script, timing, anticipated Q&A |
+| [`docs/README.md`](docs/README.md) | Documentation index and PDF build instructions |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Development workflow, coding standards, commit conventions |
+
+### Generating the PDF documentation
+
+The documentation is written in Markdown and rendered to styled A4 PDFs (cover page, table of contents, page numbers) with DomPDF:
+
+```powershell
+C:\xampp\php\php.exe artisan docs:pdf              # all documents + combined report
+C:\xampp\php\php.exe artisan docs:pdf --only=06    # one document by number
+C:\xampp\php\php.exe artisan docs:pdf --combined   # combined report only
+```
+
+Generated files are written to `docs/pdf/` and are committed with the repository for submission.
 
 ---
 

@@ -16,7 +16,7 @@
         <div class="col-lg-8">
             <div class="card animate-fade-in stagger-1">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0"><i class="bi bi-building me-2"></i>Company Information</h5>
+                    <h5 class="mb-0"><i class="bi bi-buildings me-2"></i>Company Information</h5>
                     @php
                         $statusClass = match(auth()->user()->status) {
                             'active' => 'success',
@@ -43,7 +43,7 @@
                             <div class="col-md-6">
                                 <label for="company_name" class="form-label">Company Name <span class="text-danger">*</span></label>
                                 <div class="input-group">
-                                    <span class="input-group-text"><i class="bi bi-building"></i></span>
+                                    <span class="input-group-text"><i class="bi bi-buildings"></i></span>
                                     <input type="text" id="company_name" name="company_name" class="form-control" value="{{ auth()->user()->company->company_name ?? old('company_name') }}" required placeholder="Acme Corporation">
                                 </div>
                                 @error('company_name')

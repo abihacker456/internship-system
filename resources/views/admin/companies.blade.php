@@ -41,7 +41,7 @@
         <div class="card-body p-0">
             @if($companies->isEmpty())
                 <div class="empty-state py-5">
-                    <i class="bi bi-building"></i>
+                    <i class="bi bi-buildings"></i>
                     <h5>No Companies Found</h5>
                     <p class="small mb-0">No companies match your current filters.</p>
                 </div>
@@ -51,12 +51,10 @@
                         <thead>
                             <tr>
                                 <th>Company</th>
-                                <th>Contact</th>
-                                <th>Location</th>
                                 <th>Status</th>
-                                <th>Internships</th>
-                                <th>Registered</th>
-                                <th>Actions</th>
+                                <th class="text-center">Internships</th>
+                                <th class="d-none d-lg-table-cell text-nowrap">Registered</th>
+                                <th class="text-end">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -64,13 +62,9 @@
                                 <tr>
                                     <td>
                                         <div class="fw-medium">{{ $company->company_name }}</div>
-                                        <small class="text-muted">{{ Str::limit($company->description, 50) }}</small>
+                                        <small class="text-muted d-block">{{ $company->user->name }} &middot; {{ $company->user->email }}</small>
+                                        <small class="text-muted"><i class="bi bi-geo-alt"></i> {{ $company->location }}</small>
                                     </td>
-                                    <td>
-                                        <div class="fw-medium">{{ $company->user->name }}</div>
-                                        <small class="text-muted">{{ $company->user->email }}</small>
-                                    </td>
-                                    <td>{{ $company->location }}</td>
                                     <td>
                                         @php
                                             $statusClass = match($company->user->status) {
@@ -82,20 +76,20 @@
                                         @endphp
                                         <span class="badge badge-{{ $statusClass }}">{{ ucfirst($company->user->status) }}</span>
                                     </td>
-                                    <td>{{ $company->internships->count() }}</td>
-                                    <td>{{ $company->created_at->format('M d, Y') }}</td>
-                                    <td>
-                                        <div class="btn-group btn-group-sm">
+                                    <td class="text-center">{{ $company->internships->count() }}</td>
+                                    <td class="d-none d-lg-table-cell text-nowrap">{{ $company->created_at->format('M d, Y') }}</td>
+                                    <td class="text-end">
+                                        <div class="d-flex gap-1 justify-content-end">
                                             @if($company->user->status === 'pending')
                                                 <form action="{{ route('admin.company.approve', $company) }}" method="POST" style="display:inline;">
                                                     @csrf
-                                                    <button type="submit" class="btn btn-success" title="Approve" onclick="return confirm('Approve this company?')">
+                                                    <button type="submit" class="btn btn-sm btn-success" title="Approve" onclick="return confirm('Approve this company?')">
                                                         <i class="bi bi-check"></i>
                                                     </button>
                                                 </form>
                                                 <form action="{{ route('admin.company.reject', $company) }}" method="POST" style="display:inline;">
                                                     @csrf
-                                                    <button type="submit" class="btn btn-danger" title="Reject" onclick="return confirm('Reject this company?')">
+                                                    <button type="submit" class="btn btn-sm btn-danger" title="Reject" onclick="return confirm('Reject this company?')">
                                                         <i class="bi bi-x"></i>
                                                     </button>
                                                 </form>
@@ -103,7 +97,7 @@
                                                 <form action="{{ route('admin.user.status', $company->user) }}" method="POST" style="display:inline;">
                                                     @csrf
                                                     <input type="hidden" name="status" value="suspended">
-                                                    <button type="submit" class="btn btn-warning" title="Suspend" onclick="return confirm('Suspend this company?')">
+                                                    <button type="submit" class="btn btn-sm btn-warning" title="Suspend" onclick="return confirm('Suspend this company?')">
                                                         <i class="bi bi-pause"></i>
                                                     </button>
                                                 </form>
@@ -111,14 +105,11 @@
                                                 <form action="{{ route('admin.user.status', $company->user) }}" method="POST" style="display:inline;">
                                                     @csrf
                                                     <input type="hidden" name="status" value="active">
-                                                    <button type="submit" class="btn btn-success" title="Activate" onclick="return confirm('Activate this company?')">
+                                                    <button type="submit" class="btn btn-sm btn-success" title="Activate" onclick="return confirm('Activate this company?')">
                                                         <i class="bi bi-play"></i>
                                                     </button>
                                                 </form>
                                             @endif
-                                            <a href="{{ route('admin.placements') }}?company={{ $company->id }}" class="btn btn-info" title="View Placements">
-                                                <i class="bi bi-people"></i>
-                                            </a>
                                         </div>
                                     </td>
                                 </tr>

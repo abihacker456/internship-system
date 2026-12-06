@@ -25,12 +25,12 @@
             <div class="card animate-fade-in stagger-1">
                 <div class="card-body">
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <div class="avatar avatar-lg" style="background: var(--primary-bg); color: var(--primary);"><i class="bi bi-building"></i></div>
+                        <div class="avatar avatar-lg" style="background: var(--primary-bg); color: var(--primary);"><i class="bi bi-buildings"></i></div>
                         <div>
                             <h4 class="mb-1">{{ $internship->company->company_name }}</h4>
                             <p class="text-muted mb-0">
                                 <i class="bi bi-geo-alt me-1"></i>{{ $internship->location }} •
-                                <i class="bi bi-building ms-3 me-1"></i>{{ $internship->department }} •
+                                <i class="bi bi-buildings ms-3 me-1"></i>{{ $internship->department }} •
                                 <i class="bi bi-people ms-3 me-1"></i>{{ $internship->slots }} slot{{ $internship->slots > 1 ? 's' : '' }}
                             </p>
                         </div>
@@ -82,7 +82,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="p-3 bg-light rounded">
-                                <small class="text-muted d-block"><i class="bi bi-building me-1"></i>Department</small>
+                                <small class="text-muted d-block"><i class="bi bi-buildings me-1"></i>Department</small>
                                 <strong>{{ $internship->department }}</strong>
                             </div>
                         </div>
@@ -98,7 +98,7 @@
                 <div class="card-body text-center py-5">
                     <div class="mb-3">
                         <div class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);">
-                            <span class="text-white fw-bold" style="font-size: 2.5rem;">{{ $matchScore }}%</span>
+                            <span class="text-white fw-bold" style="font-size: 1.75rem; letter-spacing: -0.02em;">{{ $matchScore }}%</span>
                         </div>
                     </div>
                     <h5 class="mb-1">Match Score</h5>

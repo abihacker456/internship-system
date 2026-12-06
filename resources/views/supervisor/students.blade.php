@@ -27,14 +27,10 @@
                         <thead>
                             <tr>
                                 <th>Student</th>
-                                <th>Student No</th>
-                                <th>Department</th>
                                 <th>Internship</th>
-                                <th>Company</th>
-                                <th>Start Date</th>
-                                <th>Logbook Entries</th>
+                                <th class="text-center">Entries</th>
                                 <th>Status</th>
-                                <th>Actions</th>
+                                <th class="text-end">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -42,14 +38,15 @@
                                 <tr>
                                     <td>
                                         <div class="fw-medium">{{ $student->user->name }}</div>
+                                        <small class="text-muted d-block">{{ $student->student_no }} &middot; {{ $student->department }}</small>
                                         <small class="text-muted">{{ $student->user->email }}</small>
                                     </td>
-                                    <td>{{ $student->student_no }}</td>
-                                    <td>{{ $student->department }}</td>
-                                    <td>{{ $student->placement->internship->title ?? 'N/A' }}</td>
-                                    <td>{{ $student->placement->internship->company->company_name ?? 'N/A' }}</td>
-                                    <td>{{ $student->placement->start_date?->format('M d, Y') ?? 'N/A' }}</td>
                                     <td>
+                                        <div class="fw-medium">{{ $student->placement->internship->title ?? 'N/A' }}</div>
+                                        <small class="text-muted d-block">{{ $student->placement->internship->company->company_name ?? 'N/A' }}</small>
+                                        <small class="text-muted">Starts {{ $student->placement->start_date?->format('M d, Y') ?? 'N/A' }}</small>
+                                    </td>
+                                    <td class="text-center">
                                         <span class="badge badge-primary">{{ $student->placement->logbookEntries->count() }}</span>
                                     </td>
                                     <td>
@@ -63,13 +60,19 @@
                                         @endphp
                                         <span class="badge badge-{{ $statusClass }}">{{ ucfirst($student->placement->status) }}</span>
                                     </td>
-                                    <td>
-                                        <div class="d-flex flex-column gap-1">
-                                            <a href="{{ route('supervisor.logbook', $student->placement) }}" class="btn btn-sm btn-outline-primary">
-                                                <i class="bi bi-journal-text me-1"></i>Review Logbook
+                                    <td class="text-end">
+                                        <div class="d-flex flex-column gap-1 align-items-end">
+                                            <a href="{{ route('supervisor.logbook', $student->placement) }}"
+                                               class="btn btn-sm btn-outline-primary"
+                                               title="Review logbook"
+                                               aria-label="Review logbook for {{ $student->user->name }}">
+                                                <i class="bi bi-journal-text"></i>
                                             </a>
-                                            <a href="{{ route('supervisor.placements.evaluate', $student->placement) }}" class="btn btn-sm btn-outline-success">
-                                                <i class="bi bi-clipboard-check me-1"></i>Evaluate
+                                            <a href="{{ route('supervisor.placements.evaluate', $student->placement) }}"
+                                               class="btn btn-sm btn-outline-success"
+                                               title="Evaluate placement"
+                                               aria-label="Evaluate placement for {{ $student->user->name }}">
+                                                <i class="bi bi-clipboard-check"></i>
                                             </a>
                                         </div>
                                     </td>

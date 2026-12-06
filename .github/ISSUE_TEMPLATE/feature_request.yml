@@ -1,0 +1,49 @@
+---
+name: Feature request
+description: Suggest an improvement or a new capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What user problem would this solve?
+      placeholder: Companies cannot ...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behaviour you would like, including the role it belongs to.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Area
+      options:
+        - Student experience
+        - Company experience
+        - Supervision
+        - Administration and reporting
+        - Matching algorithm
+        - Security
+        - Documentation
+        - Deployment
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: This request fits the project scope described in docs/06-proposal.md.
+          required: true
+        - label: I searched existing issues and this is not a duplicate.
+          required: true

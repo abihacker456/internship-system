@@ -10,6 +10,8 @@ use App\Models\Skill;
 use App\Models\Student;
 use App\Services\MatchingService;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -157,13 +159,23 @@ class StudentController extends Controller
             });
         }
 
-        $internships = $query->paginate(10)->withQueryString();
-
-        // Add match scores
-        $internships->getCollection()->transform(function ($internship) use ($student) {
+        // Score every open internship for this student and show the strongest matches first.
+        $scored = $query->get()->each(function ($internship) use ($student) {
             $internship->match_score = $this->matchingService->calculateScore($student, $internship);
-            return $internship;
-        });
+        })->sortByDesc('match_score')->values();
+
+        $page = Paginator::resolveCurrentPage();
+        $perPage = 10;
+        $internships = new LengthAwarePaginator(
+            $scored->slice(($page - 1) * $perPage, $perPage)->values(),
+            $scored->count(),
+            $perPage,
+            $page,
+            [
+                'path' => Paginator::resolveCurrentPath(),
+                'query' => $request->query(),
+            ]
+        );
 
         $departments = Internship::where('status', 'open')->distinct()->pluck('department');
         $locations = Internship::where('status', 'open')->distinct()->pluck('location');

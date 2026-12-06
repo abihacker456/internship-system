@@ -89,7 +89,7 @@
                             <div class="pt-3 border-top">
                                 <div class="row g-2 text-muted small mb-3">
                                     <div class="col-6">
-                                        <i class="bi bi-building me-1"></i> {{ $internship->department }}
+                                        <i class="bi bi-buildings me-1"></i> {{ $internship->department }}
                                     </div>
                                     <div class="col-6">
                                         <i class="bi bi-geo-alt me-1"></i> {{ $internship->location }}

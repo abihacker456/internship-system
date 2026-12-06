@@ -92,7 +92,7 @@
                                             <span class="badge bg-success">{{ $internship->match_score }}% Match</span>
                                         </div>
                                         <div class="d-flex gap-3 text-muted small">
-                                            <span><i class="bi bi-building me-1"></i>{{ $internship->department }}</span>
+                                            <span><i class="bi bi-buildings me-1"></i>{{ $internship->department }}</span>
                                             <span><i class="bi bi-people me-1"></i>{{ $internship->slots }} slots</span>
                                             <span><i class="bi bi-calendar me-1"></i>{{ $internship->start_date->format('M d') }}</span>
                                         </div>

@@ -71,7 +71,7 @@
                     <ul class="sidebar-nav">
                         @if($currentUser->role === 'admin')
                             <li><a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a></li>
-                            <li><a class="{{ request()->routeIs('admin.companies') ? 'active' : '' }}" href="{{ route('admin.companies') }}"><i class="bi bi-building"></i><span>Companies</span></a></li>
+                            <li><a class="{{ request()->routeIs('admin.companies') ? 'active' : '' }}" href="{{ route('admin.companies') }}"><i class="bi bi-buildings"></i><span>Companies</span></a></li>
                             <li><a class="{{ request()->routeIs('admin.users') ? 'active' : '' }}" href="{{ route('admin.users') }}"><i class="bi bi-people"></i><span>Users</span></a></li>
                             <li><a class="{{ request()->routeIs('admin.skills') ? 'active' : '' }}" href="{{ route('admin.skills') }}"><i class="bi bi-tags"></i><span>Skills</span></a></li>
                             <li><a class="{{ request()->routeIs('admin.placements') ? 'active' : '' }}" href="{{ route('admin.placements') }}"><i class="bi bi-briefcase"></i><span>Placements</span></a></li>
@@ -104,11 +104,13 @@
                                 @endif
                             </a>
                         </li>
+                        @if($currentUser->role !== 'admin')
                         <li>
                             <a class="{{ request()->routeIs('announcements') ? 'active' : '' }}" href="{{ route('announcements') }}">
                                 <i class="bi bi-megaphone"></i><span>Announcements</span>
                             </a>
                         </li>
+                        @endif
                     </ul>
                 </div>
             </aside>

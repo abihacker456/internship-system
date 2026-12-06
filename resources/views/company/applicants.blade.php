@@ -59,12 +59,10 @@
                         <thead>
                             <tr>
                                 <th>Student</th>
-                                <th>Contact</th>
                                 <th>Match</th>
                                 <th>Skills</th>
                                 <th>CV</th>
                                 <th>Status</th>
-                                <th>Applied</th>
                                 <th class="text-end">Actions</th>
                             </tr>
                         </thead>
@@ -74,30 +72,31 @@
                                 <tr>
                                     <td>
                                         <div class="fw-medium">{{ $student->user->name ?? 'N/A' }}</div>
-                                        <small class="text-muted">{{ $student->student_no }} &middot; {{ $student->department }}</small>
-                                    </td>
-                                    <td>
-                                        <small>{{ $student->user->email ?? 'N/A' }}</small>
-                                        <div class="small text-muted">
-                                            <i class="bi bi-geo-alt"></i> {{ $student->preferred_location ?? 'N/A' }}
-                                        </div>
+                                        <small class="text-muted d-block">{{ $student->student_no }} &middot; {{ $student->department }}</small>
+                                        <small class="text-muted">{{ $student->user->email ?? 'N/A' }}</small>
                                     </td>
                                     <td>
                                         <span class="badge {{ $application->match_score >= 70 ? 'badge-success' : ($application->match_score >= 50 ? 'badge-warning' : 'badge-secondary') }}">
                                             {{ number_format($application->match_score, 1) }}%
                                         </span>
                                     </td>
-                                    <td style="max-width: 220px;">
-                                        @forelse($student->skills as $skill)
+                                    <td style="max-width: 180px;">
+                                        @forelse($student->skills->take(3) as $skill)
                                             <span class="badge badge-primary mb-1">{{ $skill->name }}</span>
                                         @empty
                                             <span class="text-muted small">None listed</span>
                                         @endforelse
+                                        @if($student->skills->count() > 3)
+                                            <span class="badge badge-secondary mb-1">+{{ $student->skills->count() - 3 }}</span>
+                                        @endif
                                     </td>
                                     <td>
                                         @if($student->cv_path)
-                                            <a href="{{ route('company.applications.cv', $application) }}" class="btn btn-sm btn-ghost">
-                                                <i class="bi bi-file-earmark-pdf text-danger"></i> Download
+                                            <a href="{{ route('company.applications.cv', $application) }}"
+                                               class="btn btn-sm btn-ghost"
+                                               title="Download CV"
+                                               aria-label="Download CV for {{ $student->user->name ?? 'applicant' }}">
+                                                <i class="bi bi-file-earmark-pdf text-danger"></i>
                                             </a>
                                         @else
                                             <span class="text-muted small">No CV</span>
@@ -106,15 +105,14 @@
                                     <td>
                                         <span class="badge badge-{{ $application->badge_class }}">{{ ucfirst($application->status) }}</span>
                                     </td>
-                                    <td><small>{{ $application->created_at->format('M d, Y') }}</small></td>
                                     <td class="text-end">
                                         @if(in_array($application->status, ['pending', 'shortlisted']))
-                                            <div class="btn-group btn-group-sm">
+                                            <div class="d-flex flex-column gap-1 align-items-end">
                                                 @if($application->status !== 'shortlisted')
                                                     <form action="{{ route('company.applications.status', $application) }}" method="POST">
                                                         @csrf
                                                         <input type="hidden" name="status" value="shortlisted">
-                                                        <button type="submit" class="btn btn-outline-info" title="Shortlist">
+                                                        <button type="submit" class="btn btn-sm btn-outline-info" title="Shortlist">
                                                             <i class="bi bi-star"></i>
                                                         </button>
                                                     </form>
@@ -122,14 +120,14 @@
                                                 <form action="{{ route('company.applications.status', $application) }}" method="POST" onsubmit="return confirm('Accept this student? A placement will be created and their other applications rejected.')">
                                                     @csrf
                                                     <input type="hidden" name="status" value="accepted">
-                                                    <button type="submit" class="btn btn-outline-success" title="Accept" @disabled($remainingSlots < 1)>
+                                                    <button type="submit" class="btn btn-sm btn-outline-success" title="Accept" @disabled($remainingSlots < 1)>
                                                         <i class="bi bi-check-lg"></i>
                                                     </button>
                                                 </form>
                                                 <form action="{{ route('company.applications.status', $application) }}" method="POST" onsubmit="return confirm('Reject this application?')">
                                                     @csrf
                                                     <input type="hidden" name="status" value="rejected">
-                                                    <button type="submit" class="btn btn-outline-danger" title="Reject">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Reject">
                                                         <i class="bi bi-x-lg"></i>
                                                     </button>
                                                 </form>
